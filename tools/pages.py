@@ -1,17 +1,19 @@
 # Genera las páginas interiores con la misma cabecera, navegación y pie.
 import os
+import sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from head import head
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAV=[('../','Inicio','inicio'),('../coleccion/','Colección','coleccion'),('../arma-tu-ramo/','Arma tu ramo','arma'),('../nosotros/','Nosotros','nosotros'),('../pedidos/','Pedidos','pedidos')]
 def page(slug,key,title,desc,petals,cur,css,body,js):
+    HEAD=head('/'+slug+'/',title+' · Pétalo Atelier Floral',desc,'../')
     nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if k==key else ""}>{t}</a>' for h,t,k in NAV)
     html=f'''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Pétalo Atelier Floral</title>
-<meta name="description" content="{desc}">
-<meta name="robots" content="noindex">
+{HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
@@ -115,7 +117,7 @@ fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria
   if(window.ScrollTrigger)ScrollTrigger.refresh()}));
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(c=>{gsap.fromTo(c.querySelector('img.b'),{yPercent:30,rotation:-10,scale:.8},{yPercent:0,rotation:0,scale:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 85%'}});
   gsap.fromTo(c.querySelectorAll('img.h'),{scale:0,rotation:-120},{scale:1,rotation:0,duration:1.2,ease:'back.out(1.7)',stagger:.12,delay:.3,scrollTrigger:{trigger:c,start:'top 85%'}})})}'''
-page('coleccion','coleccion','Colección','Los seis ramos de Pétalo por ocasión, con precio.','#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff','#7a4560',COL_CSS,COL_BODY,COL_JS)
+page('coleccion','coleccion','Colección','Los seis ramos de Pétalo por ocasión: rosas, peonías, girasoles, lavanda, hortensias y champán, con precio y entrega el mismo día.','#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff','#7a4560',COL_CSS,COL_BODY,COL_JS)
 
 # ---------------- Arma tu ramo ----------------
 ARMA_CSS='''.phead{background:linear-gradient(160deg,#f3eefb,#ece5f7 55%,#fbf4f6);padding-bottom:20px}
@@ -227,7 +229,7 @@ $('#surprise').onclick=()=>{picks=[];tied=false;rebuild();const set=[0,2,4,0,3,5
 $('#order').onclick=()=>{location.href='../pedidos/?msg='+encodeURIComponent(`Ramo personalizado: ${$('#bList').textContent}. Total ${$('#bTotal').textContent}.`)};
 refresh();setBow(0);
 setTimeout(()=>$('#surprise').click(),motion?900:0);'''
-page('arma-tu-ramo','arma','Arma tu ramo','Arma tu propio ramo flor por flor y pídelo para hoy.','#b9a2ff,#f6a9c0,#ffcf3a','#5a4785',ARMA_CSS,ARMA_BODY,ARMA_JS)
+page('arma-tu-ramo','arma','Arma tu ramo','Arma tu propio ramo flor por flor: elige peonías, rosas, girasoles o lavanda, el color de la cinta y pídelo para hoy.','#b9a2ff,#f6a9c0,#ffcf3a','#5a4785',ARMA_CSS,ARMA_BODY,ARMA_JS)
 
 # ---------------- Nosotros ----------------
 NOS_CSS='''.phead{background:linear-gradient(160deg,#fdf6f8,#f8e6ec 50%,#e6eef7)}
@@ -294,7 +296,7 @@ NOS_BODY='''<section class="phead"><div class="wrap">
 NOS_JS='''if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const rp=[...document.querySelectorAll('.rp')];rp.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l});
 gsap.to(rp,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.proc',start:'top 80%',end:'bottom 70%',scrub:1}});
 gsap.to('.phead .hb',{yPercent:-12,rotation:-4,ease:'none',scrollTrigger:{trigger:'.phead',start:'top top',end:'bottom top',scrub:true}})}'''
-page('nosotros','nosotros','Nosotros','Cómo trabaja Pétalo: flor de temporada, hecha a mano y entregada el mismo día.','#f6a9c0,#fbd3df,#e57d9f','#c4507a',NOS_CSS,NOS_BODY,NOS_JS)
+page('nosotros','nosotros','Nosotros','Conoce Pétalo: un atelier floral que compone cada ramo a mano con flor de temporada y lo entrega el mismo día.','#f6a9c0,#fbd3df,#e57d9f','#c4507a',NOS_CSS,NOS_BODY,NOS_JS)
 
 # ---------------- Pedidos ----------------
 PED_CSS='''.phead{background:linear-gradient(160deg,#fdf8f9,#eef2f8);padding-bottom:30px}
@@ -346,5 +348,5 @@ const td=new Date();$('#fDate').min=`${td.getFullYear()}-${String(td.getMonth()+
 $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),t=$('#fTel').value.trim(),d=$('#fDate').value,m=$('#formMsg');
   if(!n||!t||!d){m.style.color='#b0303a';m.textContent='Completa tu nombre, teléfono y fecha de entrega.';return}
   m.style.color='';m.textContent=`Gracias, ${n}. Este formulario es una demo y aún no envía pedidos: conéctalo a tu WhatsApp o correo para recibirlos.`});'''
-page('pedidos','pedidos','Pedidos','Pide tu ramo de Pétalo con entrega el mismo día.','#f6a9c0,#a9c1ea,#fbd3df','#2b1b24',PED_CSS,PED_BODY,PED_JS)
+page('pedidos','pedidos','Pedidos','Haz tu pedido en Pétalo: elige tu ramo, la fecha y el mensaje de la tarjeta. Entrega el mismo día en pedidos antes de las 2:00 p. m.','#f6a9c0,#a9c1ea,#fbd3df','#2b1b24',PED_CSS,PED_BODY,PED_JS)
 print('ok')
