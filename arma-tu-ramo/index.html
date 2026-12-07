@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arma tu ramo · Pétalo Atelier Floral</title>
+<meta name="description" content="Arma tu propio ramo flor por flor y pídelo para hoy.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.phead{background:linear-gradient(160deg,#f3eefb,#ece5f7 55%,#fbf4f6);padding-bottom:20px}
+.build{overflow:hidden;padding-top:30px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.stg{position:relative;aspect-ratio:4/5;max-height:82svh;margin:0 auto;width:100%;max-width:580px;border-radius:36px;background:radial-gradient(80% 70% at 50% 35%,#fff,#efe6f7 85%);box-shadow:0 40px 90px -40px rgba(80,50,120,.45),inset 0 0 0 1px var(--line);overflow:hidden}
+.stg svg{position:absolute;inset:0;width:100%;height:100%}
+#heads{position:absolute;inset:0}
+#heads img{position:absolute;translate:-50% -50%;filter:drop-shadow(0 8px 10px rgba(60,30,40,.2))}
+#bow{transform-origin:200px 352px;transform-box:view-box}
+.total{position:absolute;left:24px;top:20px;font-size:14px;color:var(--mute);z-index:2}
+.total b{display:block;font:400 42px/1 'Cormorant Garamond',serif;color:var(--ink);white-space:nowrap}
+.empty{position:absolute;left:0;right:0;top:30%;text-align:center;font:italic 300 28px 'Cormorant Garamond',serif;color:var(--mute)}
+.panel h2 em{font-style:italic;color:var(--rose)}
+.panel>p{color:var(--mute);margin:14px 0 24px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}
+.chip:hover{border-color:var(--rose);transform:translateY(-2px)}.chip:active{transform:scale(.95)}
+.chip img{width:44px;height:44px;border-radius:50%;flex:none}
+.chip span{margin-inline-start:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+.ribs{display:flex;align-items:center;gap:12px;margin:24px 0}
+.ribs button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.ribs button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#bList{min-height:3.2em;font-size:15px}
+.flyer{position:fixed;z-index:60;pointer-events:none;translate:-50% -50%;filter:drop-shadow(0 16px 20px rgba(60,30,40,.3))}
+.puff{position:absolute;width:12px;height:16px;border-radius:50% 50% 50% 0;pointer-events:none;z-index:3}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="arma" data-petals="#b9a2ff,#f6a9c0,#ffcf3a">
+<div id="curtain" style="--cur:#4a2bb0" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="../">pétalo<span>.</span></a>
+  <nav aria-label="Principal"><a href="../">Inicio</a><a href="../coleccion/">Colección</a><a href="../arma-tu-ramo/" aria-current="page">Arma tu ramo</a><a href="../nosotros/">Nosotros</a><a href="../pedidos/">Pedidos</a></nav>
+  <a class="cta" href="../pedidos/">Pedir ahora</a>
+  <button class="menu" aria-expanded="false" aria-label="Abrir menú">Menú</button>
+</header>
+<main>
+<section class="phead"><div class="wrap">
+  <p class="lab"><i></i>Interactivo</p>
+  <h1 class="reveal">Arma tu<em>ramo.</em></h1>
+  <p class="reveal" data-d=".1">Toca una flor y mírala volar al ramo. Hasta nueve tallos; elige la cinta y átalo cuando te guste.</p>
+</div></section>
+<section class="band build"><div class="wrap bgrid">
+  <div class="stg" id="stg">
+    <div class="total">Total<b id="bTotal">$0</b></div>
+    <svg viewBox="0 0 400 500" aria-hidden="true">
+      <defs>
+        <linearGradient id="pap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset=".5" stop-color="#f3ebe6"/><stop offset="1" stop-color="#e6dbd6"/></linearGradient>
+        <linearGradient id="ribG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+      </defs>
+      <g id="leaves"></g>
+      <path d="M64 214Q104 178 146 204Q200 168 254 204Q296 178 336 214L222 470Q200 482 178 470Z" fill="url(#pap)" stroke="rgba(0,0,0,.06)"/>
+    </svg>
+    <div id="heads"></div>
+    <svg viewBox="0 0 400 500" aria-hidden="true" style="pointer-events:none">
+      <path d="M96 276Q200 318 304 276L222 470Q200 482 178 470Z" fill="url(#pap)" stroke="rgba(0,0,0,.07)"/>
+      <path d="M96 276Q200 318 304 276" fill="none" stroke="#fff" stroke-width="1.5" opacity=".9"/>
+      <g id="bow"><g id="bowC"></g></g>
+    </svg>
+    <p class="empty" id="empty">Empieza con una flor</p>
+  </div>
+  <div class="panel">
+    <h2>Flor por <em>flor.</em></h2>
+    <p>Cada flor llega volando a su lugar. Prueba el ramo sorpresa para verlo armarse solo.</p>
+    <div class="chips" id="chips"></div>
+    <div class="ribs" role="group" aria-label="Color de cinta"><span class="mute">Cinta</span></div>
+    <div class="acts"><button class="btn" id="surprise">Ramo sorpresa</button><button class="btn" id="undo">Deshacer</button><button class="btn" id="clear">Vaciar</button><button class="cta" id="tie">Atar con cinta</button></div>
+    <p id="bList" class="mute" aria-live="polite"></p>
+    <button class="ghost" id="order" disabled>Pedir este ramo</button>
+    <p class="sample">Precios por tallo de ejemplo; la envoltura suma $12.</p>
+  </div>
+</div></section>
+</main>
+<footer>
+  <a class="logo" href="../" style="color:var(--ink)">pétalo<span>.</span></a>
+  <nav aria-label="Pie"><a href="../coleccion/">Colección</a><a href="../arma-tu-ramo/">Arma tu ramo</a><a href="../nosotros/">Nosotros</a><a href="../pedidos/">Pedidos</a></nav>
+  <span>Demo de diseño por <a href="https://qiuagency.com">QIU Agency</a> · Marca ficticia · Imágenes creadas con Higgsfield</span>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,motion=!!window.gsap&&!reduce;
+const ease=t=>1-Math.pow(1-t,3);
+const OPT=[{k:'peonia',n:'Peonía',p:9,c:'#f6a9c0'},{k:'rosa',n:'Rosa roja',p:6,c:'#c2134a'},{k:'rosablanca',n:'Rosa blanca',p:6,c:'#fff4e0'},{k:'anemona',n:'Anémona',p:6,c:'#ffffff'},{k:'lisianthus',n:'Lisianthus',p:5,c:'#b9a2ff'},{k:'hortensia',n:'Hortensia',p:8,c:'#a9c1ea'},{k:'girasol',n:'Girasol',p:5,c:'#ffcf3a'}];
+const RIB=[['Rubor','#f0a9bf'],['Vino','#8e1f3d'],['Lavanda','#b9a2e6'],['Celeste','#9fbde8'],['Oro','#d9a72e']];
+const SL=[[50,35,36],[31,40,32],[69,40,32],[39,23,31],[61,23,31],[18,31,27],[82,31,27],[50,13,28],[50,50,29]];
+$('#chips').innerHTML=OPT.map((o,i)=>`<button class="chip" data-o="${i}"><img src="../img/h-${o.k}.webp" alt="" width="44" height="44">${o.n}<span>$${o.p}</span></button>`).join('');
+$('.ribs').insertAdjacentHTML('beforeend',RIB.map(([n,c],i)=>`<button style="background:${c}" aria-label="Cinta ${n}" aria-pressed="${i?'false':'true'}" data-r="${i}"></button>`).join(''));
+$('#leaves').innerHTML=[-70,-50,50,70].map((a,i)=>`<g transform="translate(200 300) rotate(${a})"><path d="M0 0Q${i%2?8:-8} -110 0 -${200+(i%3)*14}" stroke="#6f8a66" stroke-width="2.5" fill="none"/>${[50,84,116,146,174,198].map((y,j)=>`<ellipse cx="${j%2?12:-12}" cy="${-y}" rx="${15-j}" ry="${11-j*.8}" fill="${j%2?'#a3b99a':'#86a07c'}" transform="rotate(${j%2?30:-30} ${j%2?12:-12} ${-y})"/>`).join('')}</g>`).join('');
+let picks=[],tied=false,rib=0;
+const stg=$('#stg'),headsEl=$('#heads'),bow=$('#bow');
+function bowSVG(c){return `<path d="M200 352C156 316 124 344 146 366C160 378 186 362 200 352Z" fill="${c}"/><path d="M200 352C244 316 276 344 254 366C240 378 214 362 200 352Z" fill="${c}"/><path d="M196 356L166 440L178 434L186 448L204 362Z" fill="${c}"/><path d="M204 356L234 440L222 434L214 448L196 362Z" fill="${c}"/><rect x="190" y="342" width="20" height="20" rx="7" fill="${c}"/><path d="M200 352C156 316 124 344 146 366C160 378 186 362 200 352ZM200 352C244 316 276 344 254 366C240 378 214 362 200 352Z" fill="url(#ribG)"/>`}
+function puff(xp,yp,col,n=12){if(reduce)return;for(let i=0;i<n;i++){const d=document.createElement('i');d.className='puff';d.style.cssText=`left:${xp}%;top:${yp}%;background:${col};box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)`;stg.appendChild(d);const a=Math.random()*6.28,r=40+Math.random()*90;
+  const an=d.animate([{transform:'translate(-50%,-50%) rotate(0deg) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r+30}px)) rotate(${Math.random()*540}deg) scale(.4)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.2,1)'});an.onfinish=()=>d.remove()}}
+function headHTML(o,i){const [x,y,s]=SL[i];return `<img src="../img/h-${OPT[o].k}.webp" alt="" style="left:${x}%;top:${y}%;width:${s}%">`}
+function setBow(k){bow.style.transform=`scale(${k}) rotate(${(1-k)*-25}deg)`;bow.style.opacity=k?1:0}
+function refresh(){
+  $('#bowC').innerHTML=bowSVG(RIB[rib][1]);$('#leaves').style.opacity=picks.length?1:0;$('#leaves').style.transition='opacity .6s';$('#empty').hidden=!!picks.length;
+  const total=picks.length?12+picks.reduce((s,i)=>s+OPT[i].p,0):0;$('#bTotal').textContent='$'+total;
+  const cnt={};picks.forEach(i=>cnt[OPT[i].n]=(cnt[OPT[i].n]||0)+1);
+  $('#bList').textContent=picks.length?Object.entries(cnt).map(([n,c])=>`${c} ${n.toLowerCase()}`).join(', ')+` · ${picks.length}/9 tallos`+(tied?` · cinta ${RIB[rib][0].toLowerCase()}`:''):'Tu ramo está vacío.';
+  $('#order').disabled=!picks.length;$('#tie').textContent=tied?'Desatar':'Atar con cinta';
+}
+function addFlower(o,fromEl){
+  if(picks.length>=9){$('#bList').textContent='Llegaste a nueve tallos: ata el ramo o quita alguno.';return}
+  const i=picks.length;picks.push(o);headsEl.insertAdjacentHTML('beforeend',headHTML(o,i));const im=headsEl.lastElementChild;refresh();
+  if(!motion)return;
+  const sr=stg.getBoundingClientRect(),[x,y,s]=SL[i],tx=sr.left+sr.width*x/100,ty=sr.top+sr.height*y/100,size=sr.width*s/100;
+  const fr=(fromEl||stg).getBoundingClientRect(),fx=fr.left+fr.width/2,fy=fromEl?fr.top+fr.height/2:sr.top-80;
+  im.style.opacity=0;
+  const fl=document.createElement('img');fl.className='flyer';fl.src=im.src;fl.style.width=size+'px';document.body.appendChild(fl);
+  const mx=(fx+tx)/2+(Math.random()-.5)*220,my=Math.min(fy,ty)-160-Math.random()*140,st={t:0};
+  gsap.to(st,{t:1,duration:1,ease:'power2.inOut',onUpdate(){const t=st.t,ix=(1-t)*(1-t)*fx+2*(1-t)*t*mx+t*t*tx,iy=(1-t)*(1-t)*fy+2*(1-t)*t*my+t*t*ty;fl.style.left=ix+'px';fl.style.top=iy+'px';fl.style.transform=`rotate(${(1-t)*-540}deg) scale(${.35+.65*ease(t)})`},
+    onComplete(){fl.remove();im.style.opacity=1;gsap.fromTo(im,{scale:1.25},{scale:1,duration:.6,ease:'elastic.out(1,.5)'});gsap.fromTo(stg,{rotation:-1.2},{rotation:0,duration:.8,ease:'elastic.out(1,.4)'});puff(x,y,OPT[o].c)}});
+}
+function rebuild(){headsEl.innerHTML=picks.map((o,i)=>headHTML(o,i)).join('');refresh();setBow(tied?1:0)}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)addFlower(+b.dataset.o,b.querySelector('img'))});
+$('.ribs').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;rib=+b.dataset.r;$$('.ribs button').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh();if(tied&&motion)gsap.fromTo(bow,{scale:.6},{scale:1,duration:.7,ease:'elastic.out(1,.45)'})});
+$('#undo').onclick=()=>{picks.pop();if(!picks.length)tied=false;rebuild()};
+$('#clear').onclick=()=>{if(motion&&headsEl.children.length){setBow(0);gsap.to(headsEl.children,{y:-260,rotation:()=>Math.random()*360-180,opacity:0,duration:.6,stagger:.04,ease:'power2.in',onComplete(){picks=[];tied=false;rebuild()}})}else{picks=[];tied=false;rebuild()}};
+$('#tie').onclick=()=>{if(!picks.length)return;tied=!tied;refresh();
+  if(!motion){setBow(tied?1:0);return}
+  if(tied){const st={k:0};gsap.to(st,{k:1,duration:.9,ease:'elastic.out(1,.5)',onUpdate(){setBow(st.k)}});puff(50,71,RIB[rib][1],24);gsap.fromTo(stg,{scale:.97},{scale:1,duration:.9,ease:'elastic.out(1,.4)'})}
+  else{const st={k:1};gsap.to(st,{k:0,duration:.4,ease:'power2.in',onUpdate(){setBow(st.k)}})}};
+$('#surprise').onclick=()=>{picks=[];tied=false;rebuild();const set=[0,2,4,0,3,5,1,0,4],chips=$$('.chip img');set.forEach((o,j)=>setTimeout(()=>addFlower(o,chips[o]),motion?j*220:0));setTimeout(()=>{if(!tied)$('#tie').click()},motion?set.length*220+1100:0)};
+$('#order').onclick=()=>{location.href='../pedidos/?msg='+encodeURIComponent(`Ramo personalizado: ${$('#bList').textContent}. Total ${$('#bTotal').textContent}.`)};
+refresh();setBow(0);
+setTimeout(()=>$('#surprise').click(),motion?900:0);
+}
+</script>
+</body>
+</html>

@@ -6,7 +6,17 @@ Marca ficticia: se adapta al nombre, flores y precios de cada floristería.
 En vivo: https://flores.qiuagency.com
 Propuesta comercial: https://flores.qiuagency.com/propuesta/
 
-## Qué incluye
+## Páginas
+- `/` Inicio: intro con pétalos, seis escenas a pantalla completa (una por ramo) con tormenta de pétalos entre escenas y el armado final de los seis ramos.
+- `/coleccion/` Colección con filtros por ocasión.
+- `/arma-tu-ramo/` Armador interactivo: las flores vuelan al ramo y se ata con cinta.
+- `/nosotros/` Historia y proceso con cinta de satén.
+- `/pedidos/` Formulario que recibe el ramo elegido.
+- `/propuesta/` Propuesta comercial de QIU Agency.
+
+Las páginas interiores se generan con `python3 tools/pages.py`; los estilos y scripts compartidos están en `assets/`.
+
+## Qué incluye (portada anterior)
 - Intro con pétalos en espiral que forman una peonía.
 - Portada con ramo flotante, flores sueltas con parallax, cinta de satén animada y pétalos.
 - Zoom con el scroll hacia una peonía en macro.

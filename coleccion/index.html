@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colección · Pétalo Atelier Floral</title>
+<meta name="description" content="Los seis ramos de Pétalo por ocasión, con precio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.phead{background:linear-gradient(160deg,#fdf6f8,#f8e6ec 55%,#e6eef7)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font:500 15px Manrope,sans-serif;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{position:relative;min-height:620px;border-radius:36px;overflow:hidden;background:var(--c);color:var(--k);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;isolation:isolate}
+.card .gw{position:absolute;right:-4%;top:46%;translate:0 -50%;margin:0;font:300 clamp(110px,13vw,200px)/.8 'Cormorant Garamond',serif;opacity:.1;white-space:nowrap;pointer-events:none;z-index:-1}
+.card img.b{position:absolute;right:-3%;bottom:-3%;height:80%;width:auto;max-width:none;filter:drop-shadow(0 34px 34px rgba(0,0,0,.24));transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:0}
+.card:hover img.b{transform:translateY(-18px) rotate(-4deg) scale(1.04)}
+.card img.h{position:absolute;width:var(--s);height:auto;opacity:.95;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.2));z-index:1}
+.card:hover img.h{transform:translate(var(--mx),var(--my)) rotate(40deg)}
+.card .in{position:relative;z-index:2;max-width:46%}
+.card small{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;opacity:.85}
+.card small i{width:30px;height:1px;background:currentColor}
+.card h2{font-size:clamp(36px,3.6vw,58px);text-transform:uppercase;margin:16px 0 0;line-height:.9}
+.card h2 em{display:block;text-transform:none;font-style:italic;font-size:.8em}
+.card p{opacity:.86;margin:16px 0 0;font-size:15px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.card .tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.card .bot{margin-top:auto;position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.card .price{font:400 44px/1 'Cormorant Garamond',serif;margin-right:6px;white-space:nowrap}
+.card .cta{background:var(--k);color:var(--c)}
+.card .ghost{background:rgba(255,255,255,.18);color:var(--k);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.card.hide{display:none}
+.more{text-align:center}
+.more h2 em{font-style:italic;color:var(--rose)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:560px}.card .in{max-width:58%}.card img.b{height:66%}}
+@media(max-width:520px){.card .in{max-width:100%}.card img.b{height:48%;right:-8%}.card{min-height:640px}.card p{display:none}}
+</style>
+</head>
+<body data-page="coleccion" data-petals="#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff">
+<div id="curtain" style="--cur:#a8103f" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="../">pétalo<span>.</span></a>
+  <nav aria-label="Principal"><a href="../">Inicio</a><a href="../coleccion/" aria-current="page">Colección</a><a href="../arma-tu-ramo/">Arma tu ramo</a><a href="../nosotros/">Nosotros</a><a href="../pedidos/">Pedidos</a></nav>
+  <a class="cta" href="../pedidos/">Pedir ahora</a>
+  <button class="menu" aria-expanded="false" aria-label="Abrir menú">Menú</button>
+</header>
+<main>
+<section class="phead"><div class="wrap">
+  <p class="lab"><i></i>La colección</p>
+  <h1 class="reveal">Seis ramos.<em>Seis universos.</em></h1>
+  <p class="reveal" data-d=".1">Cada ramo tiene su color, su historia y su precio. Filtra por ocasión y pídelo para hoy.</p>
+  <div class="filters reveal" data-d=".2" role="group" aria-label="Filtrar por ocasión">
+    <button aria-pressed="true" data-f="">Todas</button><button aria-pressed="false" data-f="amor">Amor</button><button aria-pressed="false" data-f="aniversario">Aniversario</button><button aria-pressed="false" data-f="cumpleanos">Cumpleaños</button><button aria-pressed="false" data-f="celebracion">Celebración</button><button aria-pressed="false" data-f="agradecimiento">Agradecimiento</button><button aria-pressed="false" data-f="condolencias">Condolencias</button>
+  </div>
+</div></section>
+<section class="band" style="padding-top:20px"><div class="wrap grid" id="grid">
+<article class="card reveal" data-d="0.0" data-tags="amor aniversario" style="--c:#a8103f;--k:#ffffff">
+  <p class="gw" aria-hidden="true">Pasión</p><img class="h" src="../img/h-rosa.webp" alt="" width="260" height="260" loading="lazy" style="--s:120px;right:52%;top:30%;--mx:-40px;--my:30px"><img class="h" src="../img/h-rosa.webp" alt="" width="260" height="260" loading="lazy" style="--s:92px;right:6%;top:8%;--mx:30px;--my:-20px">
+  <img class="b" src="../img/pasion.webp" alt="Ramo Pasión" width="900" height="1100" loading="lazy">
+  <div class="in"><small><i></i>01 — Rosas eternas</small><h2>Amor en plena<em>flor.</em></h2><p>Una docena de rosas rojas de tallo largo, en papel marfil y cinta vino.</p><div class="tags"><span>Amor</span><span>Aniversario</span></div></div>
+  <div class="bot"><span class="price">$64</span><a class="cta" href="../pedidos/?ramo=Pasión">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+</article>
+<article class="card reveal" data-d="0.12" data-tags="cumpleanos amor celebracion" style="--c:#dce8f5;--k:#2b1b24">
+  <p class="gw" aria-hidden="true">Aurora</p><img class="h" src="../img/h-peonia.webp" alt="" width="260" height="260" loading="lazy" style="--s:120px;right:52%;top:30%;--mx:-40px;--my:30px"><img class="h" src="../img/h-rosablanca.webp" alt="" width="260" height="260" loading="lazy" style="--s:92px;right:6%;top:8%;--mx:30px;--my:-20px">
+  <img class="b" src="../img/aurora.webp" alt="Ramo Aurora" width="900" height="1100" loading="lazy">
+  <div class="in"><small><i></i>02 — Peonías</small><h2>Suavidad en cada<em>pétalo.</em></h2><p>Peonías rosadas, rosas de jardín y eucalipto, en papel marfil.</p><div class="tags"><span>Cumpleaños</span><span>Amor</span><span>Celebración</span></div></div>
+  <div class="bot"><span class="price">$58</span><a class="cta" href="../pedidos/?ramo=Aurora">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+</article>
+<article class="card reveal" data-d="0.0" data-tags="cumpleanos agradecimiento celebracion" style="--c:#f6d34f;--k:#3a2608">
+  <p class="gw" aria-hidden="true">Solsticio</p><img class="h" src="../img/h-girasol.webp" alt="" width="260" height="260" loading="lazy" style="--s:120px;right:52%;top:30%;--mx:-40px;--my:30px"><img class="h" src="../img/h-girasol.webp" alt="" width="260" height="260" loading="lazy" style="--s:92px;right:6%;top:8%;--mx:30px;--my:-20px">
+  <img class="b" src="../img/solsticio.webp" alt="Ramo Solsticio" width="900" height="1100" loading="lazy">
+  <div class="in"><small><i></i>03 — Girasoles</small><h2>Luz de sol en cada<em>girasol.</em></h2><p>Girasoles, margaritas y nube, envueltos en papel kraft con cinta dorada.</p><div class="tags"><span>Cumpleaños</span><span>Agradecimiento</span><span>Celebración</span></div></div>
+  <div class="bot"><span class="price">$45</span><a class="cta" href="../pedidos/?ramo=Solsticio">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+</article>
+<article class="card reveal" data-d="0.12" data-tags="agradecimiento condolencias" style="--c:#4a2bb0;--k:#ffffff">
+  <p class="gw" aria-hidden="true">Lavanda</p><img class="h" src="../img/h-lisianthus.webp" alt="" width="260" height="260" loading="lazy" style="--s:120px;right:52%;top:30%;--mx:-40px;--my:30px"><img class="h" src="../img/h-anemona.webp" alt="" width="260" height="260" loading="lazy" style="--s:92px;right:6%;top:8%;--mx:30px;--my:-20px">
+  <img class="b" src="../img/lavanda.webp" alt="Ramo Lavanda" width="900" height="1100" loading="lazy">
+  <div class="in"><small><i></i>04 — Lavanda</small><h2>Belleza en la<em>calma.</em></h2><p>Lisianthus lila, anémonas blancas y espigas de lavanda.</p><div class="tags"><span>Agradecimiento</span><span>Condolencias</span></div></div>
+  <div class="bot"><span class="price">$52</span><a class="cta" href="../pedidos/?ramo=Lavanda">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+</article>
+<article class="card reveal" data-d="0.0" data-tags="condolencias agradecimiento" style="--c:#e6ecf3;--k:#2b1b24">
+  <p class="gw" aria-hidden="true">Marea</p><img class="h" src="../img/h-hortensia.webp" alt="" width="260" height="260" loading="lazy" style="--s:120px;right:52%;top:30%;--mx:-40px;--my:30px"><img class="h" src="../img/h-rosablanca.webp" alt="" width="260" height="260" loading="lazy" style="--s:92px;right:6%;top:8%;--mx:30px;--my:-20px">
+  <img class="b" src="../img/marea.webp" alt="Ramo Marea" width="900" height="1100" loading="lazy">
+  <div class="in"><small><i></i>05 — Hortensias</small><h2>Pureza en cada<em>flor.</em></h2><p>Hortensias azules, rosas blancas y eucalipto con cinta celeste.</p><div class="tags"><span>Condolencias</span><span>Agradecimiento</span></div></div>
+  <div class="bot"><span class="price">$56</span><a class="cta" href="../pedidos/?ramo=Marea">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+</article>
+<article class="card reveal" data-d="0.12" data-tags="aniversario celebracion cumpleanos" style="--c:#f4c3ad;--k:#3a1d14">
+  <p class="gw" aria-hidden="true">Champán</p><img class="h" src="../img/h-peonia.webp" alt="" width="260" height="260" loading="lazy" style="--s:120px;right:52%;top:30%;--mx:-40px;--my:30px"><img class="h" src="../img/h-rosablanca.webp" alt="" width="260" height="260" loading="lazy" style="--s:92px;right:6%;top:8%;--mx:30px;--my:-20px">
+  <img class="b" src="../img/champan.webp" alt="Ramo Champán" width="900" height="1100" loading="lazy">
+  <div class="in"><small><i></i>06 — Champán</small><h2>Cada momento merece<em>flores.</em></h2><p>Peonías y rosas color melocotón con cinta crema.</p><div class="tags"><span>Aniversario</span><span>Celebración</span><span>Cumpleaños</span></div></div>
+  <div class="bot"><span class="price">$60</span><a class="cta" href="../pedidos/?ramo=Champán">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+</article>
+</div>
+<p class="sample" style="text-align:center;margin-top:18px">Ramos y precios de ejemplo · Fotos creadas con Higgsfield</p></section>
+<section class="band more"><div class="wrap"><h2 class="reveal">¿No encuentras el tuyo? <em>Ármalo tú.</em></h2><p class="mute reveal" data-d=".1" style="margin:18px auto 26px;max-width:40ch">Elige flor por flor, el color de la cinta y mira el total al instante.</p><a class="cta reveal" data-d=".2" href="../arma-tu-ramo/">Arma tu ramo</a></div></section>
+</main>
+<footer>
+  <a class="logo" href="../" style="color:var(--ink)">pétalo<span>.</span></a>
+  <nav aria-label="Pie"><a href="../coleccion/">Colección</a><a href="../arma-tu-ramo/">Arma tu ramo</a><a href="../nosotros/">Nosotros</a><a href="../pedidos/">Pedidos</a></nav>
+  <span>Demo de diseño por <a href="https://qiuagency.com">QIU Agency</a> · Marca ficticia · Imágenes creadas con Higgsfield</span>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+{
+const fs=[...document.querySelectorAll('.filters button')],cs=[...document.querySelectorAll('.card')];
+fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
+  cs.forEach(c=>{const on=!f||c.dataset.tags.split(' ').includes(f);c.classList.toggle('hide',!on)});
+  if(window.gsap)gsap.fromTo(cs.filter(c=>!c.classList.contains('hide')),{opacity:0,y:40,scale:.97},{opacity:1,y:0,scale:1,duration:.8,stagger:.08,ease:'expo.out'});
+  if(window.ScrollTrigger)ScrollTrigger.refresh()}));
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(c=>{gsap.fromTo(c.querySelector('img.b'),{yPercent:30,rotation:-10,scale:.8},{yPercent:0,rotation:0,scale:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 85%'}});
+  gsap.fromTo(c.querySelectorAll('img.h'),{scale:0,rotation:-120},{scale:1,rotation:0,duration:1.2,ease:'back.out(1.7)',stagger:.12,delay:.3,scrollTrigger:{trigger:c,start:'top 85%'}})})}
+}
+</script>
+</body>
+</html>
