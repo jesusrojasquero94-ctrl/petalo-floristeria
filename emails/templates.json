@@ -1,0 +1,272 @@
+{
+ "design": {
+  "bg": "#F7F1EC",
+  "card": "#FFFFFF",
+  "brand": "#8E1F3D",
+  "accent": "#8E1F3D",
+  "text": "#3A2A2E",
+  "btn_text": "#FFFFFF",
+  "font": "georgia",
+  "header": "logo"
+ },
+ "templates": [
+  {
+   "name": "Pétalo 1 · Presentación de la demo",
+   "subject": "Una web de flores que se siente como un comercial",
+   "preheader": "Ábrela en tu teléfono: cada ramo con su pantalla, su precio y pedido directo por WhatsApp.",
+   "blocks": [
+    {
+     "type": "image",
+     "src": "https://flores.qiuagency.com/emails/img/hero.jpg",
+     "alt": "Demo Pétalo en computadora y teléfono",
+     "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=presentacion",
+     "width": 100,
+     "align": "center"
+    },
+    {
+     "type": "spacer",
+     "height": 6
+    },
+    {
+     "type": "heading",
+     "text": "Tus ramos merecen más que un post de Instagram",
+     "level": 1,
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "html": "<p>Hola, te escribe el equipo de Qiu Agency.</p><p>Hicimos <strong>Pétalo</strong>, una demo de sitio web para floristerías de Venezuela. Cada ramo tiene su propia pantalla, con su color, su historia y su precio, y el pedido te llega por WhatsApp ya escrito. Nada de responder «¿precio?» veinte veces al día.</p><p>Tómate 30 segundos y ábrela en tu teléfono:</p>",
+     "size": 16,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "label": "Ver la demo en vivo",
+     "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=presentacion",
+     "radius": 999,
+     "align": "left",
+     "full": false,
+     "color": "",
+     "text_color": ""
+    },
+    {
+     "type": "spacer",
+     "height": 8
+    },
+    {
+     "type": "columns",
+     "left_img": "https://flores.qiuagency.com/emails/img/col.jpg",
+     "left_html": "<p><strong>Catálogo por ocasión</strong><br><span style=\"color:#7A6A6E\">Amor, cumpleaños, aniversario o condolencias: el cliente filtra y elige en segundos.</span></p>",
+     "right_img": "https://flores.qiuagency.com/emails/img/arma.jpg",
+     "right_html": "<p><strong>Arma tu ramo</strong><br><span style=\"color:#7A6A6E\">Toca una flor y vuela al ramo. Ve el total al instante y lo pide así.</span></p>"
+    },
+    {
+     "type": "spacer",
+     "height": 4
+    },
+    {
+     "type": "image",
+     "src": "https://flores.qiuagency.com/emails/img/wa.jpg",
+     "alt": "El pedido llega a WhatsApp con ramo, fecha y tarjeta",
+     "url": "https://flores.qiuagency.com/pedidos/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=presentacion",
+     "width": 100,
+     "align": "center"
+    },
+    {
+     "type": "text",
+     "html": "<p><strong>El pedido llega listo.</strong> Ramo, fecha de entrega y mensaje de la tarjeta, escritos en tu WhatsApp. Tú solo confirmas.</p><p>Lo hacemos con <strong>tus propios ramos</strong>: tomamos las fotos de tu Instagram y las convertimos en fotos de estudio con IA. Tu sitio queda publicado en 10 a 14 días, con tu dominio.</p>",
+     "size": 16,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "label": "Quiero ver cómo quedaría la mía",
+     "url": "https://flores.qiuagency.com/propuesta/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=presentacion",
+     "radius": 999,
+     "align": "left",
+     "full": false,
+     "color": "",
+     "text_color": ""
+    },
+    {
+     "type": "divider",
+     "color": "#EADFDA",
+     "size": 1,
+     "style": "solid"
+    },
+    {
+     "type": "text",
+     "html": "<p>Un saludo,<br><strong>Equipo de Qiu Agency</strong><br><span style=\"color:#7A6A6E\">Diseño web y fotografía con IA para floristerías</span></p>",
+     "size": 15,
+     "color": "",
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "Pétalo 2 · Seguimiento San Valentín",
+   "subject": "San Valentín cae domingo: ¿tu catálogo está listo?",
+   "preheader": "Si firmamos antes del 22 de enero, tu web está publicada antes del 14 de febrero.",
+   "blocks": [
+    {
+     "type": "image",
+     "src": "https://flores.qiuagency.com/emails/img/val.jpg",
+     "alt": "14 de febrero: San Valentín 2027",
+     "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=san-valentin",
+     "width": 100,
+     "align": "center"
+    },
+    {
+     "type": "spacer",
+     "height": 6
+    },
+    {
+     "type": "heading",
+     "text": "Que San Valentín te encuentre con la web lista",
+     "level": 1,
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "html": "<p>Hola de nuevo. Hace unos días te mostramos <strong>Pétalo</strong>, la demo de web cinematográfica para floristerías.</p><p>El 14 de febrero es el día del año en que más ramos se venden, y este año cae domingo: los pedidos empiezan a llegar desde el miércoles. Con un catálogo claro y pedidos que llegan escritos, atiendes más clientes con el mismo equipo.</p>",
+     "size": 16,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "heading",
+     "text": "Las fechas",
+     "level": 3,
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse\"><tr><td style=\"padding:10px 0;border-top:1px solid #EADFDA;width:42%;color:#8E1F3D\"><strong>22 de enero</strong></td><td style=\"padding:10px 0;border-top:1px solid #EADFDA\">Último día para firmar y llegar a tiempo</td></tr><tr><td style=\"padding:10px 0;border-top:1px solid #EADFDA;color:#8E1F3D\"><strong>14 días hábiles</strong></td><td style=\"padding:10px 0;border-top:1px solid #EADFDA\">Fotos con IA, catálogo, dominio y pruebas de pedido</td></tr><tr><td style=\"padding:10px 0;border-top:1px solid #EADFDA;border-bottom:1px solid #EADFDA;color:#8E1F3D\"><strong>Antes del 14 feb</strong></td><td style=\"padding:10px 0;border-top:1px solid #EADFDA;border-bottom:1px solid #EADFDA\">Tu web publicada y enlazada en tu Instagram</td></tr></table>",
+     "size": 15,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "label": "Ver la demo otra vez",
+     "url": "https://flores.qiuagency.com/coleccion/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=san-valentin",
+     "radius": 999,
+     "align": "left",
+     "full": false,
+     "color": "",
+     "text_color": ""
+    },
+    {
+     "type": "text",
+     "html": "<p>¿Prefieres que lo hablemos? Escríbenos por WhatsApp y en 15 minutos te mostramos cómo se vería con tus ramos.</p>",
+     "size": 15,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "label": "Escribir por WhatsApp",
+     "url": "https://wa.me/584248831167?text=Hola%2C%20vi%20la%20demo%20de%20P%C3%A9talo%20y%20quiero%20saber%20c%C3%B3mo%20quedar%C3%ADa%20con%20mi%20florister%C3%ADa",
+     "radius": 999,
+     "align": "left",
+     "full": false,
+     "color": "#F3E7E5",
+     "text_color": "#8E1F3D"
+    },
+    {
+     "type": "divider",
+     "color": "#EADFDA",
+     "size": 1,
+     "style": "solid"
+    },
+    {
+     "type": "text",
+     "html": "<p>Un saludo,<br><strong>Equipo de Qiu Agency</strong><br><span style=\"color:#7A6A6E\">Diseño web y fotografía con IA para floristerías</span></p>",
+     "size": 15,
+     "color": "",
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "name": "Pétalo 3 · Paquetes y precios",
+   "subject": "Tres formas de tener tu web de flores (desde $450)",
+   "preheader": "Esencial, Cinematográfico o Premium. Tu dominio, tus fotos y tus textos son tuyos.",
+   "blocks": [
+    {
+     "type": "columns",
+     "left_img": "https://flores.qiuagency.com/emails/img/col.jpg",
+     "left_html": "",
+     "right_img": "https://flores.qiuagency.com/emails/img/arma.jpg",
+     "right_html": ""
+    },
+    {
+     "type": "spacer",
+     "height": 4
+    },
+    {
+     "type": "heading",
+     "text": "Elige el tamaño que necesita tu floristería",
+     "level": 1,
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "html": "<p>Te dejamos los tres paquetes de <strong>Pétalo</strong>, con precios en dólares. El Cinematográfico es exactamente lo que viste en la demo.</p>",
+     "size": 16,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse\"><tr><td style=\"padding:16px 0;border-top:1px solid #EADFDA;vertical-align:top\"><strong style=\"font-size:17px\">Esencial</strong><br><span style=\"color:#7A6A6E;font-size:14px\">Página con portada animada · 6 ramos con precio · pedido por WhatsApp · 6 fotos con IA</span></td><td style=\"padding:16px 0 16px 12px;border-top:1px solid #EADFDA;text-align:right;vertical-align:top;white-space:nowrap\"><strong style=\"font-size:20px;color:#8E1F3D\">$450</strong><br><span style=\"color:#7A6A6E;font-size:13px\">+ $25 al mes</span></td></tr><tr><td style=\"padding:16px 0;border-top:1px solid #EADFDA;vertical-align:top\"><strong style=\"font-size:17px\">Cinematográfico</strong> <span style=\"display:inline-block;background:#F3E7E5;color:#8E1F3D;font-size:11px;letter-spacing:1px;padding:3px 8px;border-radius:999px;vertical-align:middle\">RECOMENDADO</span><br><span style=\"color:#7A6A6E;font-size:14px\">Todo lo de la demo: ramo que florece, colección por ocasión y armador de ramos · 12 fotos con IA · 2 cambios al mes</span></td><td style=\"padding:16px 0 16px 12px;border-top:1px solid #EADFDA;text-align:right;vertical-align:top;white-space:nowrap\"><strong style=\"font-size:20px;color:#8E1F3D\">$950</strong><br><span style=\"color:#7A6A6E;font-size:13px\">+ $45 al mes</span></td></tr><tr><td style=\"padding:16px 0;border-top:1px solid #EADFDA;vertical-align:top\"><strong style=\"font-size:17px\">Premium</strong><br><span style=\"color:#7A6A6E;font-size:14px\">Cinematográfico + zonas y costo de delivery · ramos de temporada cada mes · 25 fotos con IA</span></td><td style=\"padding:16px 0 16px 12px;border-top:1px solid #EADFDA;text-align:right;vertical-align:top;white-space:nowrap\"><strong style=\"font-size:20px;color:#8E1F3D\">$1.800</strong><br><span style=\"color:#7A6A6E;font-size:13px\">+ $90 al mes</span></td></tr><tr><td colspan=\"2\" style=\"border-top:1px solid #EADFDA;height:1px;line-height:1px;font-size:0\">&nbsp;</td></tr></table>",
+     "size": 15,
+     "color": "",
+     "align": "left"
+    },
+    {
+     "type": "text",
+     "html": "<p><strong>Cómo trabajamos.</strong> 50% al aprobar y 50% al publicar, en efectivo, Zelle o Binance. La mensualidad cubre hosting, SSL, copias de seguridad y los cambios del paquete, y se cancela con 30 días de aviso. Al terminar de pagar, tu dominio, tus textos y tus fotos son tuyos.</p>",
+     "size": 15,
+     "color": "#7A6A6E",
+     "align": "left"
+    },
+    {
+     "type": "button",
+     "label": "Ver la propuesta completa",
+     "url": "https://flores.qiuagency.com/propuesta/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=paquetes",
+     "radius": 999,
+     "align": "left",
+     "full": false,
+     "color": "",
+     "text_color": ""
+    },
+    {
+     "type": "button",
+     "label": "Ver la demo",
+     "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=paquetes",
+     "radius": 999,
+     "align": "left",
+     "full": false,
+     "color": "#F3E7E5",
+     "text_color": "#8E1F3D"
+    },
+    {
+     "type": "divider",
+     "color": "#EADFDA",
+     "size": 1,
+     "style": "solid"
+    },
+    {
+     "type": "text",
+     "html": "<p>Un saludo,<br><strong>Equipo de Qiu Agency</strong><br><span style=\"color:#7A6A6E\">Diseño web y fotografía con IA para floristerías</span></p>",
+     "size": 15,
+     "color": "",
+     "align": "left"
+    }
+   ]
+  }
+ ]
+}
