@@ -37,27 +37,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body data-page="inicio" data-ambient="off" data-petals="#ff5c7f,#f6a9c0,#ffcf3a,#b9a2ff">
 <div id="curtain" style="--cur:#a8103f;animation:none;clip-path:inset(100% 0 0 0)" aria-hidden="true"></div>
-<style>
-#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 80% at 50% 45%,#fff 0%,#fbeef2 55%,#eef2f8 100%);display:grid;place-items:center;cursor:pointer;overflow:hidden}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-.intro-in{position:relative;text-align:center;pointer-events:none}
-#introFlower{width:min(44vmin,320px);height:auto;margin:0 auto;opacity:0;transform:scale(.2) rotate(-120deg)}
-.word{font:300 clamp(64px,11vw,150px)/.9 'Cormorant Garamond',serif;letter-spacing:-.02em;margin-top:-3vmin;color:var(--ink)}
-.word span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px)}
-.word i{color:var(--rose);font-style:normal}
-.intro-sub{font-size:14px;color:var(--mute);margin-top:10px;opacity:0}
-#introVeil{position:absolute;inset:0;background:#a8103f;opacity:0}
-.static #intro{display:none}
-</style>
-<div id="intro" aria-hidden="true">
-  <canvas id="introCv"></canvas>
-  <div class="intro-in">
-    <img id="introFlower" src="img/h-peonia.webp" alt="" width="260" height="260">
-    <div class="word"><span>p</span><span>é</span><span>t</span><span>a</span><span>l</span><span>o</span><span><i>.</i></span></div>
-    <p class="intro-sub">El arte de las flores</p>
-  </div>
-  <div id="introVeil"></div>
-</div>
 
 <canvas id="petals" aria-hidden="true"></canvas>
 
@@ -86,7 +65,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ttl em{display:block;text-transform:none;font-style:italic;font-size:1.12em;letter-spacing:-.01em;margin-top:.04em}
 .ld{font-size:17px;opacity:.86;max-width:36ch;margin:22px 0 26px}
 .txt .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.txt .price{font:400 34px/1 'Cormorant Garamond',serif;margin-right:8px;white-space:nowrap}
+.xp{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.xp i{width:56px;height:1px;background:currentColor;transition:width .4s cubic-bezier(.2,.8,.2,1)}.xp:hover i{width:90px}.pr{font-size:13px;opacity:.7;margin-left:18px}
 .stage .cta{background:var(--sk,#fff);color:var(--sb,#a8103f)}.stage .cta b{color:inherit}
 .stage .ghost{background:rgba(255,255,255,.16);color:currentColor;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .dots{position:absolute;right:max(3vw,12px);top:50%;translate:0 -50%;display:grid;gap:12px;z-index:5}
@@ -100,7 +79,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .fin img{position:absolute;bottom:-2svh;width:auto;max-width:none;translate:-50% 0;opacity:0;filter:drop-shadow(0 30px 34px rgba(0,0,0,.22))}
 .fintx{position:absolute;left:0;right:0;top:15svh;text-align:center;z-index:4;pointer-events:none;opacity:0}
 .fintx .ttl{font-size:clamp(44px,6vw,96px)}
-.fintx .ttl em{font-size:1em}
+.fintx .ttl span{color:#b4607e}.fintx .ttl em{font-size:1em;color:#c9a24a}.fintx .ttl.b2 em{color:#d9708f}
 .fintx .row{justify-content:center;margin-top:20px;pointer-events:auto}
 .static .stage{height:auto;min-height:0}
 @media(max-width:860px){.bq{left:50%;bottom:auto;top:10svh;height:52svh}.txt{top:auto;bottom:40px;translate:none;width:auto;right:max(5vw,16px)}.ttl{font-size:clamp(40px,11vw,60px)}.ld{display:none}.dots,.hint{display:none}.ghostw{top:30%;font-size:42vw}.glow{left:50%;top:34%}.fintx{top:12svh}.fin img{height:auto!important;width:36vw}}
@@ -202,19 +181,19 @@ const stage=$('.stage'),bqs=$('#bqs'),txt=$('#txt');
 bqs.innerHTML=S.map((s,i)=>`<img class="bq" data-i="${i}" src="img/${s.k}.webp" alt="Ramo ${s.n}" width="900" height="1100">`+s.h.map((h,j)=>`<img class="sfl" data-i="${i}" src="img/h-${h}.webp" alt="" width="260" height="260" style="--s:${j?96:128}px;left:${j?86:44}%;top:${j?24:16}%">`).join('')).join('');
 $('#fin').innerHTML=[['solsticio',16,44,-9],['aurora',31,50,-5],['lavanda',50,58,0],['pasion',50,56,0],['marea',69,50,5],['champan',84,46,9]].map(([k,x,h,r],i)=>`<img src="img/${k}.webp" alt="" data-x="${x}" data-h="${h}" data-r="${r}" style="left:${x}%;height:${h}svh;z-index:${i===3?5:i===2?1:3};${i===2?'bottom:12svh':''}">`).join('');
 $('#dots').innerHTML=[...S.map(s=>s.n),'Seis ramos'].map((n,i)=>`<button role="tab" aria-label="${n}" data-i="${i}"></button>`).join('');
-function textHTML(s,i){return `<p class="lab"><i></i>${s.lab}</p><h${i?2:1} class="ttl">${s.t.map(l=>`<span>${l}</span>`).join('')}<em>${s.em}</em></h${i?2:1}><p class="ld">${s.ld}</p><div class="row"><span class="price">$${s.p}</span><button class="cta" data-want="${i}"><b>Lo quiero</b></button><a class="ghost" href="arma-tu-ramo/">Arma tu ramo</a></div>`}
+function textHTML(s,i){return `<p class="lab"><i></i>${s.lab}</p><h${i?2:1} class="ttl">${s.t.map(l=>`<span>${l}</span>`).join('')}<em>${s.em}</em></h${i?2:1}><p class="ld">${s.ld}</p><div class="row"><a class="xp" href="coleccion/">Explorar la colección <i></i></a><span class="pr">desde $${s.p}</span></div>`}
 txt.addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(b){const s=S[b.dataset.want];orderWith(`Ramo ${s.n} ($${s.p}).`)}});
 
 /* ---------- pétalos ambientales ---------- */
 function petalPath(c,s){c.beginPath();c.moveTo(0,-s);c.bezierCurveTo(s*.8,-s*.55,s*.62,s*.6,0,s);c.bezierCurveTo(-s*.62,s*.6,-s*.8,-s*.55,0,-s)}
 const cv=$('#petals'),cx=cv.getContext('2d'),sc=$('#storm'),sx=sc.getContext('2d');let W=0,H=0,SW=0,SH=0;
-function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const c of [cv,$('#introCv')]){c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0)}
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
   SW=stage.clientWidth;SH=stage.clientHeight;sc.width=SW*r;sc.height=SH*r;sx.setTransform(r,0,0,r,0,0)}
 size();addEventListener('resize',size);
 const P=Array.from({length:innerWidth<700?16:30},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:6+Math.random()*9,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,vy:.25+Math.random()*.55,ph:Math.random()*6.28,z:.45+Math.random()*.55,c:Math.floor(Math.random()*3)}));
 let lastY=scrollY,sv=0,raf=0,pal=S[0].pet.map(hex),cur=pal.map(c=>c.slice());
 const STORM=[];
-function storm(cols,dir){const n=mobile()?60:110;for(let i=0;i<n;i++){const big=Math.random()<.35;STORM.push({x:dir>0?-80-Math.random()*SW*.6:SW+80+Math.random()*SW*.6,y:SH*(.2+Math.random()*1.1),vx:(dir>0?1:-1)*(16+Math.random()*20),vy:-(4+Math.random()*9),s:big?26+Math.random()*34:8+Math.random()*16,r:Math.random()*6.28,vr:(Math.random()-.5)*.25,c:cols[i%cols.length],life:0,ph:Math.random()*6.28})}}
+function storm(cols,dir){const n=mobile()?60:110;for(let i=0;i<n;i++){const big=Math.random()<.4,near=Math.random()<.18;STORM.push({x:dir>0?-80-Math.random()*SW*.6:SW+80+Math.random()*SW*.6,y:SH*(.2+Math.random()*1.1),vx:(dir>0?1:-1)*(16+Math.random()*20),vy:-(4+Math.random()*9),s:near?70+Math.random()*60:big?26+Math.random()*34:8+Math.random()*16,near,r:Math.random()*6.28,vr:(Math.random()-.5)*.25,c:cols[i%cols.length],life:0,ph:Math.random()*6.28})}}
 function draw(t){cx.clearRect(0,0,W,H);const d=scrollY-lastY;lastY=scrollY;sv=lerp(sv,d,.12);
   cur=cur.map((c,j)=>c.map((v,i)=>lerp(v,pal[j][i],.05)));
   for(const p of P){p.y+=p.vy*p.z-sv*.14*p.z;p.x+=Math.sin(t*.0006+p.ph)*.5*p.z;p.r+=p.vr;
@@ -224,7 +203,7 @@ function draw(t){cx.clearRect(0,0,W,H);const d=scrollY-lastY;lastY=scrollY;sv=le
   sx.clearRect(0,0,SW,SH);
   for(let i=STORM.length-1;i>=0;i--){const p=STORM[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.995;p.r+=p.vr;p.life++;
     if(p.life>95||p.y>SH+120){STORM.splice(i,1);continue}
-    sx.save();sx.translate(p.x,p.y);sx.rotate(p.r);sx.scale(1,.45+.55*Math.abs(Math.cos(p.life*.08+p.ph)));sx.globalAlpha=Math.min(1,(95-p.life)/30);
+    sx.save();sx.translate(p.x,p.y);sx.rotate(p.r);sx.scale(1,.45+.55*Math.abs(Math.cos(p.life*.08+p.ph)));sx.globalAlpha=Math.min(p.near?.55:1,(95-p.life)/30);
     const g=sx.createLinearGradient(0,-p.s,0,p.s);g.addColorStop(0,'#ffffff');g.addColorStop(.35,p.c);g.addColorStop(1,p.c);sx.fillStyle=g;petalPath(sx,p.s);sx.fill();sx.restore()}
   ribFrame(t);
   if(!reduce)raf=requestAnimationFrame(draw)}
@@ -272,13 +251,13 @@ function show(i,dir){
 }
 function assemble(tl,at){
   const imgs=$$('#fin img'),order=[3,0,1,2,4,5];
-  gsap.set('#finT',{innerHTML:'<span>Seis ramos.</span><em>Sentimientos infinitos.</em>'});
+  gsap.set('#finT',{innerHTML:'<span>Seis ramos.</span><em>Sentimientos infinitos.</em>'});$('#finT').classList.remove('b2');
   tl.fromTo('#fintx',{opacity:0,y:40},{opacity:1,y:0,duration:1,ease:'expo.out'},at)
     .fromTo('#finT span,#finT em',{y:50,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1,stagger:.1,ease:'expo.out'},at);
   order.forEach((k,j)=>{const im=imgs[k],x=+im.dataset.x,from=x<50?-1:x>50?1:0;
     tl.fromTo(im,{opacity:0,x:from*innerWidth*.45,y:innerHeight*.7,rotation:from*-40+(from?0:-20),scale:.4},{opacity:1,x:0,y:0,rotation:+im.dataset.r,scale:1,duration:1.15,ease:'expo.out'},at+.25+j*.22)
       .add(()=>storm(FIN.pet.slice(j%6,j%6+2).concat(['#ffffff']),from>0?-1:1),at+.35+j*.22)});
-  tl.add(()=>{if(cur_i!==N)return;gsap.to('#finT',{opacity:0,y:-20,duration:.4,onComplete(){$('#finT').innerHTML='<span>Deja que tus sentimientos</span><em>florezcan.</em>';gsap.fromTo('#finT',{opacity:0,y:30},{opacity:1,y:0,duration:.9,ease:'expo.out'})}})},at+3.4);
+  tl.add(()=>{if(cur_i!==N)return;gsap.to('#finT',{opacity:0,y:-20,duration:.4,onComplete(){$('#finT').innerHTML='<span>Deja que tus sentimientos</span><em>florezcan.</em>';$('#finT').classList.add('b2');gsap.fromTo('#finT',{opacity:0,y:30},{opacity:1,y:0,duration:.9,ease:'expo.out'})}})},at+3.4);
 }
 
 /* ---------- flores flotando por escena (parallax del mouse) ---------- */
@@ -287,37 +266,16 @@ addEventListener('pointermove',e=>{if(reduce||!motion)return;const mx=e.clientX/
 /* ---------- pedido: lleva el ramo elegido a la página de pedidos ---------- */
 function orderWith(t){location.href='pedidos/?msg='+encodeURIComponent(t)}
 
-/* ---------- intro ---------- */
-function runIntro(done){
-  const ic=$('#introCv').getContext('2d'),n=innerWidth<700?46:80,t0=performance.now();
-  const Q=Array.from({length:n},(_,i)=>({a:Math.random()*6.28,r:Math.max(W,H)*(.55+Math.random()*.4),s:7+Math.random()*12,dl:Math.random()*.5,col:[[244,170,192],[250,206,218],[230,128,160]][i%3]}));
-  document.documentElement.style.overflow='hidden';let alive=true;
-  (function f(nw){if(!alive)return;const t=(nw-t0)/1000;ic.clearRect(0,0,W,H);
-    for(const q of Q){const k=ease(clamp((t-q.dl)/1.5)),a=q.a+k*Math.PI*2.4,r=q.r*(1-k)+(k>=1?0:18*k),x=W/2+Math.cos(a)*r,y=H*.42+Math.sin(a)*r*.8;
-      ic.save();ic.translate(x,y);ic.rotate(a+1.57);ic.globalAlpha=clamp(1.9-t*.7);ic.fillStyle=`rgb(${q.col})`;petalPath(ic,q.s*(1-k*.4));ic.fill();ic.restore()}
-    requestAnimationFrame(f)})(t0);
-  const tl=gsap.timeline({onComplete:end});
-  tl.to('#introFlower',{opacity:1,scale:1,rotation:0,duration:1.4,ease:'expo.out'},1.1)
-    .to('.word span',{opacity:1,y:0,filter:'blur(0px)',duration:1,ease:'expo.out',stagger:.06},1.5)
-    .to('.intro-sub',{opacity:1,duration:.8},2)
-    .to('.word,.intro-sub',{opacity:0,y:-30,duration:.5},3)
-    .to('#introFlower',{scale:9,rotation:60,duration:1.3,ease:'power3.in'},3.05)
-    .to('#introVeil',{opacity:1,duration:.6,ease:'power2.in'},3.7);
-  function end(){alive=false;$('#intro').remove();document.documentElement.style.overflow='';done()}
-  $('#intro').addEventListener('click',()=>tl.progress(.97),{once:true});
-}
-
 /* ---------- coreografía ---------- */
 if(!motion){
-  $('#intro')?.remove();ribDraw=1;
+  ribDraw=1;
   stage.outerHTML=`<section class="band" id="inicio" style="background:#f7f1ec"><div class="wrap"><h1 style="font-size:clamp(44px,6vw,80px)">El arte de las <em style="color:var(--rose)">flores</em></h1><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:40px">${S.map(s=>`<article style="background:${s.bg};color:${s.ink};border-radius:24px;padding:24px"><img src="img/${s.k}.webp" alt="Ramo ${s.n}" style="width:100%;height:auto"><h3 style="font-size:34px;margin-top:12px">${s.n}</h3><p>${s.ld}</p><b>$${s.p}</b></article>`).join('')}</div></div></section>`;
   document.documentElement.style.setProperty('--navc','#2b1b24');draw(0);
 }else{
   gsap.registerPlugin(ScrollTrigger);
   raf=requestAnimationFrame(draw);
   $$('#dots button').forEach(b=>b.addEventListener('click',()=>{const st=ScrollTrigger.getById('stage');scrollTo({top:st.start+(st.end-st.start)*(+b.dataset.i/N),behavior:'smooth'})}));
-  runIntro(()=>{show(0,1);burstIn()});
-  function burstIn(){storm(S[0].pet,1);storm(S[0].pet,-1)}
+  show(0,1);
   ScrollTrigger.create({id:'stage',trigger:stage,pin:true,start:'top top',end:()=>'+='+innerHeight*N*1.1,
     snap:{snapTo:1/N,duration:{min:.25,max:.6},delay:.08,ease:'power2.inOut'},
     onUpdate:s=>{const i=Math.round(s.progress*N);if(i!==cur_i&&cur_i>=0)show(i,s.direction)},
