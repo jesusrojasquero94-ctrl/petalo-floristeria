@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pétalo Atelier Floral</title>
+<meta name="description" content="Demo de sitio web cinematográfico para floristerías, por QIU Agency.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Pétalo — Atelier Floral (demo QIU Agency)">
+<meta property="og:image" content="img/aurora.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, luminoso, de atelier; pocas palabras y mucho aire.
+   IDEA: un time-lapse de jardín: la página florece al ritmo del scroll.
+   PICTURE: ramos fotografiados que flotan sobre pastel, flores sueltas, una cinta de satén que ondea.
+   COLOUR+TYPE: rubor y celeste de amanecer, ciruela para el texto; Cormorant Garamond + Manrope.
+   LAYOUT: escenas fijadas a pantalla completa, un ramo por pantalla, de la navegación al pie. */
+:root{color-scheme:light;--bg:#fbf4f6;--ink:#2b1b24;--mute:#76616b;--rose:#c4507a;--blush:#f3c4d2;--ice:#e7eff6;--line:rgba(43,27,36,.13)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.01em}
+a{color:inherit}img{display:block}
+.band{padding:clamp(72px,10vw,140px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.sample{font-size:13px;color:var(--mute)}
+.cta,.ghost,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.cta{background:var(--ink);color:#fff}.cta:hover{transform:translateY(-2px);background:#4a2c3c}
+.ghost,.btn{background:rgba(255,255,255,.55);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(6px)}.ghost:hover,.btn:hover{box-shadow:inset 0 0 0 1px var(--rose)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 80% at 50% 45%,#fff 0%,#fbeef2 55%,#eef2f8 100%);display:grid;place-items:center;cursor:pointer}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-in{position:relative;text-align:center;pointer-events:none}
+#introFlower{width:min(46vmin,340px);height:auto;margin:0 auto;opacity:0;transform:scale(.2) rotate(-120deg)}
+.word{font:300 clamp(64px,11vw,150px)/.9 'Cormorant Garamond',serif;letter-spacing:-.02em;margin-top:-4vmin;color:var(--ink)}
+.word span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px)}
+.word i{color:var(--rose);font-style:normal}
+.intro-sub{font-size:14px;color:var(--mute);margin-top:10px;opacity:0}
+.static #intro{display:none}
+</style>
+<div id="intro" aria-hidden="true">
+  <canvas id="introCv"></canvas>
+  <div class="intro-in">
+    <img id="introFlower" src="img/f-peonia.webp" alt="" width="240" height="240">
+    <div class="word"><span>p</span><span>é</span><span>t</span><span>a</span><span>l</span><span>o</span><span><i>.</i></span></div>
+    <p class="intro-sub">El arte de las flores</p>
+  </div>
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<style>
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:28px;padding:16px max(5vw,16px)}
+.logo{font:400 32px/1 'Cormorant Garamond',serif;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--rose)}
+.nav nav{display:flex;gap:4px;margin-inline-start:auto;padding:5px;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line)}
+.nav nav a{text-decoration:none;font-size:14px;padding:8px 16px;border-radius:999px;transition:background .25s}.nav nav a:hover{background:#fff}
+@media(max-width:860px){.nav nav{display:none}.nav .cta{margin-inline-start:auto}}
+</style>
+<header class="nav">
+  <a class="logo" href="#inicio">pétalo<span>.</span></a>
+  <nav aria-label="Principal"><a href="#coleccion">Colección</a><a href="#arma">Arma tu ramo</a><a href="#proceso">Proceso</a><a href="#pedidos">Pedidos</a></nav>
+  <a class="cta" href="#pedidos">Pedir ahora</a>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(160deg,#fdf6f8 0%,#f8e6ec 42%,#e6eef7 100%)}
+.big{position:absolute;left:50%;top:50%;translate:-50% -56%;margin:0;font:300 clamp(120px,26vw,420px)/.8 'Cormorant Garamond',serif;letter-spacing:-.04em;color:#f1c9d6;white-space:nowrap;pointer-events:none;user-select:none}
+.big i{font-style:normal;color:var(--rose)}
+#heroFl{position:absolute;inset:0;pointer-events:none}
+#ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#heroB{position:absolute;left:50%;bottom:-2svh;height:min(88svh,980px);width:auto;aspect-ratio:900/1202;translate:-50% 0;filter:drop-shadow(0 40px 40px rgba(120,60,80,.18))}
+.fl{position:absolute;width:var(--s);height:auto;pointer-events:none;animation:bob var(--d,7s) ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -10px;rotate:-6deg}to{translate:0 12px;rotate:7deg}}
+.hero-copy{position:absolute;left:max(5vw,16px);bottom:clamp(36px,9vh,110px);width:min(380px,40vw);z-index:3}
+.hero-copy h1{font-size:clamp(40px,4.4vw,64px);font-weight:300}
+.hero-copy h1 em{color:var(--rose)}
+.hero-copy p{color:var(--mute);margin:16px 0 24px;max-width:34ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-side{position:absolute;right:max(5vw,16px);bottom:clamp(36px,9vh,110px);width:min(260px,26vw);text-align:right;z-index:3}
+.hero-side b{display:block;font:400 clamp(34px,3vw,46px)/1 'Cormorant Garamond',serif}
+.hero-side span{font-size:14px;color:var(--mute)}
+.macro{position:absolute;inset:0;clip-path:circle(0% at 50% 42%);z-index:4;background:#f3dbe3}
+.macro img{width:100%;height:100%;object-fit:cover;transform:scale(1.5)}
+.macro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,27,36,0) 45%,rgba(43,27,36,.55))}
+.caps{position:absolute;left:max(5vw,16px);bottom:clamp(36px,9vh,110px);z-index:5;height:150px;width:min(640px,90vw);pointer-events:none}
+.cap{position:absolute;left:0;bottom:0;margin:0;font:300 clamp(40px,5.6vw,84px)/1 'Cormorant Garamond',serif;color:#fff;opacity:0;text-wrap:balance}
+.cap em{font-style:italic}
+.hint{position:absolute;right:max(5vw,16px);top:50%;font-size:13px;color:var(--mute);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint i{width:1px;height:34px;background:linear-gradient(var(--rose),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.fl[data-i="1"],.fl[data-i="4"],.fl[data-i="5"],.fl[data-i="6"]{display:none}#heroB{height:66svh;bottom:auto;top:11svh}.hero-copy{width:auto;right:max(5vw,16px)}.hero-side,.hint{display:none}.big{top:34%}.hero-copy h1{font-size:40px}}
+</style>
+<section class="hero" id="inicio">
+  <p class="big" aria-hidden="true">pétalo<i>.</i></p>
+  <svg id="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="sat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e79ab3"/><stop offset=".25" stop-color="#fbd9e3"/><stop offset=".45" stop-color="#e48aa7"/><stop offset=".7" stop-color="#fde6ed"/><stop offset="1" stop-color="#d9789a"/></linearGradient></defs>
+    <path id="rib1" fill="none" stroke="url(#sat)" stroke-width="34" stroke-linecap="round" opacity=".9"/>
+    <path id="rib2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  </svg>
+  <img id="heroB" src="img/aurora.webp" alt="Ramo de peonías rosadas y rosas de jardín con cinta de satén" width="900" height="1202" fetchpriority="high">
+  <div id="heroFl" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>El arte de las <em>flores</em>, hecho a mano</h1>
+    <p>Ramos de autor con flor de temporada, compuestos cada mañana y entregados el mismo día.</p>
+    <div class="row"><a class="cta" href="#coleccion">Ver la colección</a><a class="ghost" href="#arma">Arma tu ramo</a></div>
+  </div>
+  <div class="hero-side"><b>Aurora</b><span>Peonías, rosas de jardín y eucalipto</span></div>
+  <div class="macro" aria-hidden="true"><img src="img/macro.webp" alt="" width="1102" height="714"></div>
+  <div class="caps" aria-hidden="true"><p class="cap">Cortadas <em>al amanecer</em>.</p><p class="cap">Abiertas pétalo <em>a pétalo</em>.</p><p class="cap">Hechas a mano, <em>para ti</em>.</p></div>
+  <div class="hint" aria-hidden="true">Desliza<i></i></div>
+</section>
+
+<style>
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.intro p.lede{font:300 clamp(30px,3.4vw,48px)/1.15 'Cormorant Garamond',serif;margin:0;text-wrap:pretty}
+.intro p.lede em{color:var(--rose)}
+.facts{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:700;white-space:nowrap}
+@media(max-width:820px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band intro">
+  <div class="wrap">
+    <p class="lede">Trabajamos solo con flor de temporada, cortada la misma mañana y compuesta a mano. <em>Cada ramo es único</em>, como el momento al que acompaña.</p>
+    <dl class="facts">
+      <div><dt>Entrega</dt><dd>El mismo día</dd></div>
+      <div><dt>Pedidos hasta</dt><dd>2:00 p. m.</dd></div>
+      <div><dt>Flor</dt><dd>De temporada</dd></div>
+      <div><dt>Envoltura</dt><dd>Papel y cinta de satén</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.coll{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.coll-head{position:absolute;left:max(5vw,16px);top:84px;z-index:5;pointer-events:none}
+.coll-head h2{font-size:clamp(30px,3.4vw,46px)}
+.prog{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:26px;height:2px;background:var(--line);z-index:5}
+.prog b{display:block;height:100%;width:0;background:var(--ink)}
+.track{display:flex;height:100%;width:max-content;will-change:transform}
+.slide{position:relative;width:100vw;height:100%;flex:none;overflow:hidden;background:var(--c)}
+.slide .name{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;font:300 clamp(90px,19vw,300px)/.8 'Cormorant Garamond',serif;letter-spacing:-.03em;color:var(--t);white-space:nowrap;pointer-events:none}
+.slide .bq{position:absolute;left:50%;bottom:-3%;height:min(84%,920px);width:auto;aspect-ratio:900/1202;translate:-50% 0;filter:drop-shadow(0 36px 36px rgba(60,30,40,.16))}
+.slide .info{position:absolute;left:max(5vw,16px);bottom:64px;width:min(340px,38vw);z-index:3}
+.slide h3{font-size:clamp(40px,4vw,60px)}
+.slide p{color:var(--mute);margin:10px 0 18px;max-width:30ch}
+.slide .buy{position:absolute;right:max(5vw,16px);bottom:64px;text-align:right;z-index:3}
+.price{display:block;font:400 clamp(36px,3.4vw,52px)/1 'Cormorant Garamond',serif;margin-bottom:12px;white-space:nowrap}
+.coll .sample{position:absolute;right:max(5vw,16px);top:92px;margin:0;z-index:5}
+.static .coll{height:auto}.static .track{flex-direction:column;width:auto}.static .slide{width:auto;height:100svh;min-height:640px}
+@media(max-width:860px){.slide .bq{height:62%;bottom:auto;top:16%}.slide .info{width:auto;right:max(5vw,16px);bottom:110px}.slide p{display:none}.slide .buy{bottom:48px;left:max(5vw,16px);right:auto;text-align:left;display:flex;align-items:center;gap:16px}.slide .buy .price{margin:0}.coll .sample{display:none}}
+</style>
+<section class="coll" id="coleccion">
+  <div class="coll-head"><h2>Seis ramos. Seis universos.</h2></div>
+  <p class="sample">Ramos y precios de ejemplo.</p>
+  <div class="track" id="track"></div>
+  <div class="prog" aria-hidden="true"><b id="progBar"></b></div>
+</section>
+
+<style>
+.build{background:linear-gradient(180deg,var(--bg),#f3ecf6)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.stage{position:relative;aspect-ratio:4/5;max-height:78svh;margin:0 auto;width:100%;max-width:540px;border-radius:32px;background:radial-gradient(80% 70% at 50% 35%,#fff,#f6e7ee 85%);box-shadow:0 30px 80px -40px rgba(120,60,80,.35),inset 0 0 0 1px var(--line);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+#heads{position:absolute;inset:0}
+#heads img{position:absolute;translate:-50% -50%;filter:drop-shadow(0 8px 10px rgba(60,30,40,.18))}
+#bow{transform-origin:200px 352px;transform-box:view-box}
+.total{position:absolute;left:24px;top:20px;font-size:14px;color:var(--mute);z-index:2}
+.total b{display:block;font:400 40px/1 'Cormorant Garamond',serif;color:var(--ink);white-space:nowrap}
+.empty{position:absolute;left:0;right:0;top:30%;text-align:center;font:italic 300 28px 'Cormorant Garamond',serif;color:var(--mute)}
+.panel>p{color:var(--mute);margin:14px 0 24px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s}
+.chip:hover{border-color:var(--rose)}.chip:active{transform:scale(.96)}
+.chip img{width:42px;height:42px;border-radius:50%;flex:none}
+.chip span{margin-inline-start:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+.ribs{display:flex;align-items:center;gap:12px;margin:24px 0}
+.ribs button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.ribs button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+#bList{min-height:3.2em;font-size:15px}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band build" id="arma">
+  <div class="wrap bgrid">
+    <div class="stage" id="stage">
+      <div class="total">Total<b id="bTotal">$0</b></div>
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="pap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset=".5" stop-color="#f3ebe6"/><stop offset="1" stop-color="#e6dbd6"/></linearGradient>
+          <linearGradient id="ribG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+        </defs>
+        <g id="leaves"></g>
+        <path id="wrapBack" d="M64 214Q104 178 146 204Q200 168 254 204Q296 178 336 214L222 470Q200 482 178 470Z" fill="url(#pap)" stroke="rgba(0,0,0,.06)"/>
+      </svg>
+      <div id="heads"></div>
+      <svg viewBox="0 0 400 500" aria-hidden="true" style="pointer-events:none">
+        <path d="M96 276Q200 318 304 276L222 470Q200 482 178 470Z" fill="url(#pap)" stroke="rgba(0,0,0,.07)"/>
+        <path d="M96 276Q200 318 304 276" fill="none" stroke="#fff" stroke-width="1.5" opacity=".9"/>
+        <g id="bow"><g id="bowC"></g></g>
+      </svg>
+      <p class="empty" id="empty">Empieza con una flor</p>
+    </div>
+    <div class="panel">
+      <h2>Arma tu ramo</h2>
+      <p>Toca una flor para sumarla, hasta nueve tallos. Elige la cinta y átalo cuando te guste.</p>
+      <div class="chips" id="chips"></div>
+      <div class="ribs" role="group" aria-label="Color de cinta"><span class="mute">Cinta</span></div>
+      <div class="row"><button class="btn" id="undo">Deshacer</button><button class="btn" id="clear">Vaciar</button><button class="cta" id="tie">Atar con cinta</button></div>
+      <p id="bList" class="mute" aria-live="polite"></p>
+      <button class="ghost" id="order" disabled>Pedir este ramo</button>
+      <p class="sample">Precios por tallo de ejemplo; la envoltura suma $12.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.proc{position:relative;overflow:hidden;background:#fdf8f9}
+.ribbon2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.proc .wrap{position:relative;z-index:2}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,8vw,120px) clamp(32px,8vw,140px);margin-top:clamp(48px,7vw,96px)}
+.step:nth-child(even){margin-top:clamp(0px,10vw,140px)}
+.step{background:rgba(253,248,249,.82);backdrop-filter:blur(3px);padding:10px 0}
+.step small{display:block;color:var(--rose);font-weight:700;font-size:14px;margin-bottom:8px}
+.step h3{font-size:clamp(32px,3.2vw,44px)}
+.step p{color:var(--mute);max-width:36ch;margin:12px 0 0}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.step:nth-child(even){margin-top:0}}
+</style>
+<section class="band proc" id="proceso">
+  <svg class="ribbon2" viewBox="0 0 1200 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="rp" d="M-60 140C260 40 520 300 760 200S1280 120 1110 400 260 420 240 660 760 1000 1280 900" fill="none" stroke="url(#sat)" stroke-width="30" stroke-linecap="round" opacity=".8"/>
+    <path class="rp" d="M-60 140C260 40 520 300 760 200S1280 120 1110 400 260 420 240 660 760 1000 1280 900" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6" transform="translate(0 -7)"/>
+  </svg>
+  <div class="wrap">
+    <h2>Del jardín a tu puerta, en un solo día</h2>
+    <div class="steps">
+      <article class="step"><small>Al amanecer</small><h3>Elegimos tallo por tallo</h3><p>Recibimos la flor recién cortada y apartamos solo la que está en su mejor punto.</p></article>
+      <article class="step"><small>Por la mañana</small><h3>Componemos a mano</h3><p>Cada ramo se arma en espiral, mezclando texturas, alturas y follaje para que se vea vivo.</p></article>
+      <article class="step"><small>Antes del mediodía</small><h3>Atamos con satén</h3><p>Papel de algodón, cinta de satén y una tarjeta escrita a mano con tu mensaje.</p></article>
+      <article class="step"><small>Por la tarde</small><h3>Lo entregamos fresco</h3><p>Viaja en agua y llega el mismo día, con consejos para que dure más en casa.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.order{background:linear-gradient(180deg,#fdf8f9,#eef2f8)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.order .info{margin:28px 0 0}
+.order .info div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.order .info dt{color:var(--mute)}.order .info dd{margin:0}
+form{display:grid;gap:16px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:32px;padding:clamp(20px,3vw,36px);box-shadow:0 30px 80px -50px rgba(120,60,80,.4)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:16px Manrope,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--rose);outline:none}
+#formMsg{margin:0;font-size:15px;min-height:1.5em;color:#3f7a3a}
+@media(max-width:820px){.ogrid,.two{grid-template-columns:minmax(0,1fr)}}
+footer{padding:48px max(5vw,16px) 36px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px;background:#eef2f8}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<section class="band order" id="pedidos">
+  <div class="wrap ogrid">
+    <div>
+      <h2>Haz tu pedido</h2>
+      <p class="mute">Cuéntanos para quién es y qué quieres decir. Te confirmamos disponibilidad y hora de entrega.</p>
+      <dl class="info">
+        <div><dt>Horario</dt><dd>Lunes a sábado, 8:00 a. m. a 7:00 p. m.</dd></div>
+        <div><dt>Entregas</dt><dd>El mismo día en pedidos antes de las 2:00 p. m.</dd></div>
+        <div><dt>WhatsApp</dt><dd>+58 412 000 0000</dd></div>
+        <div><dt>Atelier</dt><dd>Av. Principal, Caracas</dd></div>
+      </dl>
+      <p class="sample">Datos de contacto de ejemplo: cámbialos por los tuyos.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="two"><label>Tu nombre<input id="fName" autocomplete="name" required></label><label>Teléfono<input id="fTel" type="tel" autocomplete="tel" required></label></div>
+      <div class="two"><label>Fecha de entrega<input id="fDate" type="date" required></label><label>Ocasión<select id="fOcc"><option>Cumpleaños</option><option>Aniversario</option><option>Agradecimiento</option><option>Condolencias</option><option>Solo porque sí</option></select></label></div>
+      <label>Ramo y mensaje para la tarjeta<textarea id="fMsg" placeholder="Ej.: Ramo Aurora. Tarjeta: Feliz cumpleaños, mamá."></textarea></label>
+      <button class="cta" type="submit">Enviar pedido</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+<footer>
+  <a class="logo" href="#inicio" style="color:var(--ink)">pétalo<span>.</span></a>
+  <nav aria-label="Pie"><a href="#coleccion">Colección</a><a href="#arma">Arma tu ramo</a><a href="#proceso">Proceso</a><a href="#pedidos">Pedidos</a></nav>
+  <span>Demo de diseño por <a href="https://qiuagency.com">QIU Agency</a> · Marca ficticia · Imágenes creadas con Higgsfield</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
+if(!motion)document.documentElement.classList.add('static');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+
+/* ---------- pétalos (canvas) ---------- */
+function petalPath(c,s){c.beginPath();c.moveTo(0,-s);c.bezierCurveTo(s*.8,-s*.55,s*.62,s*.6,0,s);c.bezierCurveTo(-s*.62,s*.6,-s*.8,-s*.55,0,-s)}
+const cv=$('#petals'),cx=cv.getContext('2d');let W=0,H=0;
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const c of [cv,$('#introCv')]){c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0)}}
+size();addEventListener('resize',size);
+const P=Array.from({length:innerWidth<700?16:30},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:6+Math.random()*9,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,vy:.25+Math.random()*.55,ph:Math.random()*6.28,z:.45+Math.random()*.55}));
+let lastY=scrollY,sv=0,raf=0,cur=[238,160,184],tgt=[238,160,184],burst=0;
+function draw(t){cx.clearRect(0,0,W,H);const d=scrollY-lastY;lastY=scrollY;sv=lerp(sv,d,.12);
+  cur=cur.map((v,i)=>lerp(v,tgt[i],.05));
+  for(const p of P){p.y+=p.vy*p.z-sv*.14*p.z;p.x+=Math.sin(t*.0006+p.ph)*.5*p.z+burst*(p.x-W/2)*.004;p.r+=p.vr;
+    if(p.y>H+24){p.y=-24;p.x=Math.random()*W}if(p.y<-30)p.y=H+20;if(p.x<-40)p.x=W+30;if(p.x>W+40)p.x=-30;
+    const s=p.s*p.z;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,.35+.65*Math.abs(Math.cos(t*.001+p.ph)));cx.globalAlpha=.35+.55*p.z;
+    const g=cx.createLinearGradient(0,-s,0,s);g.addColorStop(0,`rgb(${cur.map(v=>Math.min(255,v+40)|0)})`);g.addColorStop(1,`rgb(${cur.map(v=>v|0)})`);cx.fillStyle=g;petalPath(cx,s);cx.fill();cx.restore()}
+  burst*=.96;ribbonFrame(t);
+  if(!reduce)raf=requestAnimationFrame(draw)}
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&!reduce)raf=requestAnimationFrame(draw)});
+
+/* ---------- cinta de satén ---------- */
+const r1=$('#rib1'),r2=$('#rib2');let ribDraw=1;
+function ribPath(t,off){let d='';const N=8;for(let i=0;i<=N;i++){const x=-120+i*(1680/N),y=560+Math.sin(i*.9+t*.0009)*70+Math.sin(i*.43-t*.0006)*60-i*28+off;
+  if(i===0)d=`M${x} ${y}`;else{const px=x-1680/N/2;d+=` S${px.toFixed(1)} ${(y+Math.cos(i+t*.001)*40).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}}return d}
+function ribbonFrame(t){if(!r1.isConnected)return;r1.setAttribute('d',ribPath(t,0));r2.setAttribute('d',ribPath(t,-9));
+  const L=1900;r1.style.strokeDasharray=L;r2.style.strokeDasharray=L;r1.style.strokeDashoffset=L*(1-ribDraw);r2.style.strokeDashoffset=L*(1-ribDraw)}
+
+/* ---------- flores flotando en el héroe ---------- */
+const HFL=[['peonia',7,20,130,8],['rosablanca',27,66,86,6],['lisianthus',63,13,96,9],['hortensia',87,24,132,7],['anemona',80,70,104,8],['peonia',44,84,70,6],['rosablanca',92,52,70,10]];
+$('#heroFl').innerHTML=HFL.map(([k,x,y,s,d],i)=>`<img class="fl" data-i="${i}" src="img/f-${k}.webp" alt="" width="240" height="240" style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s;margin:${-s/2}px 0 0 ${-s/2}px">`).join('');
+const fls=$$('#heroFl .fl');
+const hfl=$('#heroFl');addEventListener('pointermove',e=>{if(reduce)return;hfl.style.transform=`translate(${(.5-e.clientX/W)*30}px,${(.5-e.clientY/H)*30}px)`},{passive:true});
+
+/* ---------- colección ---------- */
+const B=[
+  {n:'Aurora',d:'Peonías rosadas, rosas de jardín y eucalipto, en papel marfil.',p:58,img:'aurora',c:'#f9e3ea',t:'#f2c7d4',pet:'#ee9fb8',h:['peonia','rosablanca']},
+  {n:'Pasión',d:'Una docena de rosas rojas de tallo largo con cinta vino.',p:64,img:'pasion',c:'#f6dde0',t:'#eebfc6',pet:'#b8193a',h:['rosa','rosa']},
+  {n:'Lavanda',d:'Lisianthus lila, anémonas blancas y espigas de lavanda.',p:52,img:'lavanda',c:'#ece5f7',t:'#d8cbef',pet:'#a68ad9',h:['lisianthus','anemona']},
+  {n:'Solsticio',d:'Girasoles, margaritas y nube, envueltos en papel kraft.',p:45,img:'solsticio',c:'#fbf0d4',t:'#f1dda8',pet:'#ecb52a',h:['girasol','girasol']},
+  {n:'Marea',d:'Hortensias azules, rosas blancas y eucalipto con cinta celeste.',p:56,img:'marea',c:'#e3edf7',t:'#c8daee',pet:'#9db8e6',h:['hortensia','rosablanca']},
+  {n:'Champán',d:'Peonías y rosas color melocotón con cinta crema.',p:60,img:'champan',c:'#f8ece2',t:'#eed7c4',pet:'#e8b896',h:['peonia','rosablanca']}
+];
+const track=$('#track');
+track.innerHTML=B.map((b,i)=>`<article class="slide" style="--c:${b.c};--t:${b.t}"><p class="name" aria-hidden="true">${b.n}</p>
+  ${b.h.map((k,j)=>`<img class="fl sf" src="img/f-${k}.webp" alt="" width="240" height="240" style="left:${j?78:16}%;top:${j?24:30}%;--s:${j?92:120}px;--d:${7+j}s;margin:${j?-46:-60}px 0 0 ${j?-46:-60}px">`).join('')}
+  <img class="bq" src="img/${b.img}.webp" alt="Ramo ${b.n}" width="900" height="1202">
+  <div class="info"><h3>${b.n}</h3><p>${b.d}</p></div>
+  <div class="buy"><span class="price">$${b.p}</span><button class="ghost" data-i="${i}">Lo quiero</button></div></article>`).join('');
+track.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=B[b.dataset.i];orderWith(`Ramo ${x.n} ($${x.p}).`)});
+
+/* ---------- arma tu ramo ---------- */
+const OPT=[{k:'peonia',n:'Peonía',p:9},{k:'rosa',n:'Rosa roja',p:6},{k:'rosablanca',n:'Rosa blanca',p:6},{k:'anemona',n:'Anémona',p:6},{k:'lisianthus',n:'Lisianthus',p:5},{k:'hortensia',n:'Hortensia',p:8},{k:'girasol',n:'Girasol',p:5}];
+const RIB=[['Rubor','#f0a9bf'],['Vino','#8e1f3d'],['Lavanda','#b9a2e6'],['Celeste','#9fbde8'],['Oro','#d9a72e']];
+const SL=[[50,35,36],[31,40,32],[69,40,32],[39,23,31],[61,23,31],[18,31,27],[82,31,27],[50,13,28],[50,50,29]];
+$('#chips').innerHTML=OPT.map((o,i)=>`<button class="chip" data-o="${i}"><img src="img/h-${o.k}.webp" alt="" width="42" height="42">${o.n}<span>$${o.p}</span></button>`).join('');
+$('.ribs').insertAdjacentHTML('beforeend',RIB.map(([n,c],i)=>`<button style="background:${c}" aria-label="Cinta ${n}" aria-pressed="${i?'false':'true'}" data-r="${i}"></button>`).join(''));
+const NS='http://www.w3.org/2000/svg';
+$('#leaves').innerHTML=[-70,-50,50,70].map((a,i)=>`<g transform="translate(200 300) rotate(${a})"><path d="M0 0Q${i%2?8:-8} -110 0 -${200+(i%3)*14}" stroke="#6f8a66" stroke-width="2.5" fill="none"/>${[50,84,116,146,174,198].map((y,j)=>`<ellipse cx="${j%2?12:-12}" cy="${-y}" rx="${15-j}" ry="${11-j*.8}" fill="${j%2?'#a3b99a':'#86a07c'}" transform="rotate(${j%2?30:-30} ${j%2?12:-12} ${-y})"/>`).join('')}</g>`).join('');
+let picks=[],tied=false,rib=0;
+function bowSVG(c){return `<path d="M200 352C156 316 124 344 146 366C160 378 186 362 200 352Z" fill="${c}"/><path d="M200 352C244 316 276 344 254 366C240 378 214 362 200 352Z" fill="${c}"/><path d="M196 356L166 440L178 434L186 448L204 362Z" fill="${c}"/><path d="M204 356L234 440L222 434L214 448L196 362Z" fill="${c}"/><rect x="190" y="342" width="20" height="20" rx="7" fill="${c}"/><path d="M200 352C156 316 124 344 146 366C160 378 186 362 200 352ZM200 352C244 316 276 344 254 366C240 378 214 362 200 352Z" fill="url(#ribG)"/>`}
+function tween(ms,fn){const s=performance.now();const st=n=>{const k=clamp((n-s)/ms);fn(k);if(k<1)requestAnimationFrame(st)};if(reduce)fn(1);else requestAnimationFrame(st)}
+const bow=$('#bow');
+function setBow(k){bow.style.transform=`scale(${k}) rotate(${(1-k)*-25}deg)`;bow.style.opacity=k?1:0}
+function drawB(anim,animBow){
+  $('#bowC').innerHTML=bowSVG(RIB[rib][1]);
+  const hs=$('#heads');hs.innerHTML=picks.map((o,i)=>{const [x,y,s]=SL[i];return `<img src="img/h-${OPT[o].k}.webp" alt="" style="left:${x}%;top:${y}%;width:${s}%">`}).join('');
+  $('#leaves').style.opacity=picks.length?1:0;$('#leaves').style.transition='opacity .6s';
+  $('#empty').hidden=!!picks.length;
+  if(anim!=null){const im=hs.children[anim];tween(900,k=>{const e=ease(k);im.style.transform=`translateY(${(1-e)*-120}px) scale(${.3+.7*e}) rotate(${(1-e)*-90}deg)`;im.style.opacity=Math.min(1,k*3)})}
+  if(animBow)tween(800,k=>setBow(ease(k)));else setBow(tied?1:0);
+  const total=picks.length?12+picks.reduce((s,i)=>s+OPT[i].p,0):0;$('#bTotal').textContent='$'+total;
+  const cnt={};picks.forEach(i=>cnt[OPT[i].n]=(cnt[OPT[i].n]||0)+1);
+  $('#bList').textContent=picks.length?Object.entries(cnt).map(([n,c])=>`${c} ${n.toLowerCase()}`).join(', ')+` · ${picks.length}/9 tallos`+(tied?` · cinta ${RIB[rib][0].toLowerCase()}`:''):'Tu ramo está vacío.';
+  $('#order').disabled=!picks.length;$('#tie').textContent=tied?'Desatar':'Atar con cinta';
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(picks.length>=9){$('#bList').textContent='Llegaste a nueve tallos: ata el ramo o quita alguno.';return}picks.push(+b.dataset.o);drawB(picks.length-1)});
+$('.ribs').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;rib=+b.dataset.r;$$('.ribs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawB(null,tied)});
+$('#undo').onclick=()=>{picks.pop();if(!picks.length)tied=false;drawB()};
+$('#clear').onclick=()=>{picks=[];tied=false;drawB()};
+$('#tie').onclick=()=>{if(!picks.length)return;tied=!tied;drawB(null,tied)};
+$('#order').onclick=()=>orderWith(`Ramo personalizado: ${$('#bList').textContent}. Total ${$('#bTotal').textContent}.`);
+picks=[0,2,4,0,3,5,1];tied=true;drawB();
+
+/* ---------- pedido ---------- */
+function orderWith(txt){$('#fMsg').value=txt+' Tarjeta: ';document.getElementById('pedidos').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#fName').focus({preventScroll:true}),800)}
+const td=new Date();$('#fDate').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),t=$('#fTel').value.trim(),d=$('#fDate').value,m=$('#formMsg');
+  if(!n||!t||!d){m.style.color='#b0303a';m.textContent='Completa tu nombre, teléfono y fecha de entrega.';return}
+  m.style.color='';m.textContent=`Gracias, ${n}. Este formulario es una demo y aún no envía pedidos: conéctalo a tu WhatsApp o correo para recibirlos.`});
+
+/* ---------- intro: pétalos en espiral ---------- */
+function runIntro(done){
+  const ic=$('#introCv').getContext('2d'),N=innerWidth<700?46:80,t0=performance.now();
+  const Q=Array.from({length:N},(_,i)=>({a:Math.random()*6.28,r:Math.max(W,H)*(.55+Math.random()*.4),s:7+Math.random()*12,dl:Math.random()*.5,col:[[244,170,192],[250,206,218],[230,128,160]][i%3]}));
+  document.documentElement.style.overflow='hidden';
+  let alive=true;
+  function f(n){if(!alive)return;const t=(n-t0)/1000;ic.clearRect(0,0,W,H);
+    for(const q of Q){const k=ease(clamp((t-q.dl)/1.5)),a=q.a+k*Math.PI*2.4,r=q.r*(1-k)+(k>=1?0:18*k),x=W/2+Math.cos(a)*r,y=H*.42+Math.sin(a)*r*.8;
+      ic.save();ic.translate(x,y);ic.rotate(a+1.57);ic.globalAlpha=clamp(1.9-t*.7);ic.fillStyle=`rgb(${q.col})`;petalPath(ic,q.s*(1-k*.4));ic.fill();ic.restore()}
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+  const tl=gsap.timeline({onComplete:end});
+  tl.to('#introFlower',{opacity:1,scale:1,rotation:0,duration:1.4,ease:'expo.out'},1.1)
+    .to('.word span',{opacity:1,y:0,filter:'blur(0px)',duration:1,ease:'expo.out',stagger:.06},1.5)
+    .to('.intro-sub',{opacity:1,duration:.8},2)
+    .to('#intro',{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut'},3.1);
+  function end(){alive=false;$('#intro').remove();document.documentElement.style.overflow='';done()}
+  $('#intro').addEventListener('click',()=>tl.progress(.93),{once:true});
+}
+
+/* ---------- coreografía ---------- */
+if(!motion){$('#intro')?.remove();ribDraw=1;draw(0);$('.cap:last-child').style.opacity=1}
+else{
+  gsap.registerPlugin(ScrollTrigger);
+  ribDraw=0;raf=requestAnimationFrame(draw);
+  gsap.set('#intro',{clipPath:'inset(0 0 0% 0)'});
+  gsap.set('#heroB',{y:120,opacity:0,scale:.9});gsap.set('.fl:not(.sf)',{opacity:0,scale:.3});gsap.set('.hero-copy > *, .hero-side',{opacity:0,y:30});gsap.set('.big',{opacity:0});
+  runIntro(()=>{
+    const R={v:0};
+    gsap.timeline()
+      .to('.big',{opacity:1,duration:1.6,ease:'power2.out'},0)
+      .to('#heroB',{y:0,opacity:1,scale:1,duration:1.6,ease:'expo.out'},.1)
+      .to(R,{v:1,duration:2.2,ease:'power2.inOut',onUpdate:()=>ribDraw=R.v},.2)
+      .to('.fl:not(.sf)',{opacity:1,scale:1,duration:1.2,ease:'back.out(1.6)',stagger:.08},.5)
+      .to('.hero-copy > *, .hero-side',{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.1},.7)
+      .add(()=>{burst=1},.5);
+    ScrollTrigger.refresh();
+  });
+  const caps=$$('.cap');
+  gsap.timeline({scrollTrigger:{trigger:'.hero',pin:true,start:'top top',end:'+=220%',scrub:1}})
+    .to('#heroB',{scale:1.18,yPercent:-6,duration:2,ease:'none'},0)
+    .to('.big',{xPercent:-12,duration:3,ease:'none'},0)
+    .to('.hero-copy,.hero-side,.hint',{opacity:0,y:-30,duration:.6},0)
+    .to(fls,{x:i=>(HFL[i][1]-50)*7,y:i=>(HFL[i][2]-50)*5,rotation:i=>i%2?40:-40,duration:2,ease:'none'},0)
+    .to('.macro',{clipPath:'circle(75% at 50% 42%)',duration:1.6,ease:'power2.in'},.9)
+    .to('.macro img',{scale:1,duration:2.1,ease:'none'},.9)
+    .fromTo(caps[0],{opacity:0,y:30},{opacity:1,y:0,duration:.35},1.9).to(caps[0],{opacity:0,y:-30,duration:.35},2.35)
+    .fromTo(caps[1],{opacity:0,y:30},{opacity:1,y:0,duration:.35},2.35).to(caps[1],{opacity:0,y:-30,duration:.35},2.8)
+    .fromTo(caps[2],{opacity:0,y:30},{opacity:1,y:0,duration:.35},2.8).to({},{duration:.3});
+  const dist=()=>track.scrollWidth-innerWidth;
+  const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.coll',pin:true,start:'top top',end:()=>'+='+dist(),scrub:1,invalidateOnRefresh:true,
+    onUpdate:s=>{$('#progBar').style.width=(s.progress*100)+'%';const i=Math.round(s.progress*(B.length-1));tgt=hex(B[i].pet)},
+    onToggle:s=>{if(!s.isActive)tgt=[238,160,184]}}});
+  $$('.slide').forEach(sl=>{
+    gsap.fromTo(sl.querySelector('.bq'),{scale:.78,rotation:-7,yPercent:10},{scale:1,rotation:0,yPercent:0,ease:'none',scrollTrigger:{containerAnimation:hz,trigger:sl,start:'left right',end:'center center',scrub:true}});
+    gsap.fromTo(sl.querySelector('.name'),{xPercent:-30},{xPercent:-70,ease:'none',scrollTrigger:{containerAnimation:hz,trigger:sl,start:'left right',end:'right left',scrub:true}});
+    gsap.fromTo(sl.querySelectorAll('.sf'),{y:120,rotation:-60},{y:-80,rotation:60,ease:'none',scrollTrigger:{containerAnimation:hz,trigger:sl,start:'left right',end:'right left',scrub:true}});
+  });
+  const rp=$$('.rp');rp.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l});
+  gsap.to(rp,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.proc',start:'top 80%',end:'bottom 70%',scrub:1}});
+  gsap.from('.step',{opacity:0,y:50,duration:1,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.steps',start:'top 80%'}});
+}
+}
+</script>
+</body>
+</html>
