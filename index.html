@@ -87,7 +87,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ld{font-size:17px;opacity:.86;max-width:36ch;margin:22px 0 26px}
 .txt .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .txt .price{font:400 34px/1 'Cormorant Garamond',serif;margin-right:8px;white-space:nowrap}
-.stage .cta{background:currentColor}.stage .cta b{color:var(--sb)}
+.stage .cta{background:var(--sk,#fff);color:var(--sb,#a8103f)}.stage .cta b{color:inherit}
 .stage .ghost{background:rgba(255,255,255,.16);color:currentColor;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .dots{position:absolute;right:max(3vw,12px);top:50%;translate:0 -50%;display:grid;gap:12px;z-index:5}
 .dots button{width:10px;height:10px;border-radius:50%;border:1px solid currentColor;background:transparent;padding:0;cursor:pointer;color:inherit;opacity:.6;transition:transform .3s,opacity .3s,background .3s}
@@ -240,7 +240,7 @@ function ribColors(c){['#sg1','#sg2','#sg3','#sg4','#sg5'].forEach((id,i)=>$(id)
 /* ---------- cambio de escena ---------- */
 let cur_i=-1,busy=null;
 const bqEls=i=>$$(`.bq[data-i="${i}"]`)[0],flEls=i=>$$(`.sfl[data-i="${i}"]`);
-function tone(sc){stage.style.color=sc.ink;stage.style.setProperty('--sb',sc.bg);document.documentElement.style.setProperty('--navc',cur_i<N?sc.ink:'#2b1b24');document.documentElement.style.setProperty('--navb',sc.bg)}
+function tone(sc){stage.style.color=sc.ink;stage.style.setProperty('--sk',sc.ink);stage.style.setProperty('--sb',sc.bg);document.documentElement.style.setProperty('--navc',cur_i<N?sc.ink:'#2b1b24');document.documentElement.style.setProperty('--navb',sc.bg)}
 function show(i,dir){
   if(i===cur_i)return;const prev=cur_i;cur_i=i;
   $$('#dots button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
