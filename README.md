@@ -4,6 +4,7 @@ Sitio web cinematográfico para floristerías, hecho por **QIU Agency** como dem
 Marca ficticia: se adapta al nombre, flores y precios de cada floristería.
 
 En vivo: https://flores.qiuagency.com
+Propuesta comercial: https://flores.qiuagency.com/propuesta/
 
 ## Qué incluye
 - Intro con pétalos en espiral que forman una peonía.
