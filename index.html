@@ -36,7 +36,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body data-page="inicio" data-ambient="off" data-petals="#ff5c7f,#f6a9c0,#ffcf3a,#b9a2ff">
-<div id="curtain" style="--cur:#a8103f;animation:none;clip-path:inset(100% 0 0 0)" aria-hidden="true"></div>
+<div id="curtain" style="--cur:#7a4560;animation:none;clip-path:inset(100% 0 0 0)" aria-hidden="true"></div>
 
 <canvas id="petals" aria-hidden="true"></canvas>
 
@@ -48,14 +48,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </header>
 
 <style>
-.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#a8103f;color:#fff;isolation:isolate}
-.rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 62% 40%,rgba(255,255,255,.14) 0deg 4deg,rgba(255,255,255,0) 4deg 16deg);opacity:0;animation:spin 60s linear infinite;pointer-events:none}
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#f3e7e5;color:#3a1d24;isolation:isolate}
+.rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 62% 40%,rgba(255,255,255,.55) 0deg 4deg,rgba(255,255,255,0) 4deg 16deg);opacity:0;animation:spin 60s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.glow{position:absolute;width:80vmin;height:80vmin;left:60%;top:46%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 65%);pointer-events:none}
+.glow{position:absolute;width:80vmin;height:80vmin;left:60%;top:46%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 65%);pointer-events:none}
 .ghostw{position:absolute;left:60%;top:50%;translate:-50% -50%;margin:0;font:italic 300 clamp(170px,25vw,420px)/.8 'Cormorant Garamond',serif;letter-spacing:-.02em;color:currentColor;opacity:.13;white-space:nowrap;pointer-events:none}
 .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .bqs{position:absolute;inset:0;pointer-events:none}
-.bq{position:absolute;left:60%;top:52%;height:min(80svh,840px);width:auto;max-width:none;opacity:0;filter:drop-shadow(0 40px 50px rgba(0,0,0,.28))}
+.bq{position:absolute;left:60%;top:52%;height:min(80svh,840px);width:auto;max-width:none;opacity:0;filter:drop-shadow(0 40px 50px rgba(60,30,40,.18))}
 .sfl{position:absolute;width:var(--s);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.22))}
 .txt{position:absolute;left:max(5vw,16px);top:50%;translate:0 -46%;width:min(560px,46vw);z-index:4}
 .lab{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;opacity:.85;margin-bottom:26px}.lab b{font:italic 400 18px 'Cormorant Garamond',serif;letter-spacing:0}
@@ -148,9 +148,9 @@ footer{background:#eef2f8}
 </style>
 <section class="band" style="padding-top:0">
   <div class="wrap teas">
-    <a class="tcard reveal" href="coleccion/" style="--c:#a8103f;--k:#fff"><small>Colección</small><h3>Seis universos florales</h3><p>Todos los ramos, por ocasión y con precio.</p><b>Ver la colección →</b><img src="img/pasion.webp" alt="" loading="lazy" width="900" height="1100"></a>
-    <a class="tcard reveal" data-d=".1" href="arma-tu-ramo/" style="--c:#4a2bb0;--k:#fff"><small>Interactivo</small><h3>Arma tu ramo</h3><p>Elige flores, mira cómo vuelan al ramo y átalo con satén.</p><b>Empezar →</b><img src="img/lavanda.webp" alt="" loading="lazy" width="900" height="1100"></a>
-    <a class="tcard reveal" data-d=".2" href="pedidos/" style="--c:#f6d34f;--k:#3a2608"><small>Entrega el mismo día</small><h3>Haz tu pedido</h3><p>Antes de las 2:00 p. m. llega hoy mismo.</p><b>Pedir ahora →</b><img src="img/solsticio.webp" alt="" loading="lazy" width="900" height="1100"></a>
+    <a class="tcard reveal" href="coleccion/" style="--c:#f3e7e5;--k:#3a1d24"><small>Colección</small><h3>Seis universos florales</h3><p>Todos los ramos, por ocasión y con precio.</p><b>Ver la colección →</b><img src="img/pasion.webp" alt="" loading="lazy" width="900" height="1100"></a>
+    <a class="tcard reveal" data-d=".1" href="arma-tu-ramo/" style="--c:#efebf3;--k:#2f2740"><small>Interactivo</small><h3>Arma tu ramo</h3><p>Elige flores, mira cómo vuelan al ramo y átalo con satén.</p><b>Empezar →</b><img src="img/lavanda.webp" alt="" loading="lazy" width="900" height="1100"></a>
+    <a class="tcard reveal" data-d=".2" href="pedidos/" style="--c:#f5efe2;--k:#3a2a10"><small>Entrega el mismo día</small><h3>Haz tu pedido</h3><p>Antes de las 2:00 p. m. llega hoy mismo.</p><b>Pedir ahora →</b><img src="img/solsticio.webp" alt="" loading="lazy" width="900" height="1100"></a>
   </div>
 </section>
 
@@ -175,12 +175,12 @@ const mobile=()=>innerWidth<=860;
 
 /* ---------- escenas ---------- */
 const S=[
-  {k:'pasion',n:'Pasión',lab:'Rosas eternas',t:['Amor','en plena'],em:'flor.',ld:'Hay sentimientos demasiado bellos para las palabras.',p:64,bg:'#a8103f',ink:'#ffffff',pet:['#ff5c7f','#c2134a','#ffd0dc'],rib:['#6e0a28','#ff9db5','#c2184e','#ffd0dc'],g:'Rosas',tc:'#ffffff',info:[["Inspiración", "Rosas de tallo largo, nube y eucalipto"], ["Tallos", "12"], ["Ocasión", "Amor y aniversarios"]],h:['rosa','rosa']},
-  {k:'aurora',n:'Aurora',lab:'Sueño de peonías',t:['Suavidad','en cada'],em:'pétalo.',ld:'Un poco de suavidad. Un poco de magia.',p:58,bg:'#dce8f5',ink:'#2b1b24',pet:['#f6a9c0','#fbd3df','#e57d9f'],rib:['#d77a99','#fde3ea','#ef9fb8','#fff4f7'],g:'Peonía',tc:'#7a4560',info:[["Inspiración", "Peonías, rosas de jardín y eucalipto"], ["Tallos", "15"], ["Ocasión", "Cumpleaños"]],h:['peonia','rosablanca']},
-  {k:'solsticio',n:'Solsticio',lab:'Girasoles de verano',t:['Luz de sol','en cada'],em:'girasol.',ld:'La alegría del verano, en tus manos.',p:45,bg:'#f6d34f',ink:'#3a2608',pet:['#f39a1e','#ffcf3a','#ffffff'],rib:['#b07812','#ffe58a','#d9a72e','#fff2c4'],g:'Girasol',tc:'#5a3b06',info:[["Inspiración", "Girasoles, margaritas y nube"], ["Tallos", "14"], ["Ocasión", "Agradecimiento"]],h:['girasol','girasol']},
-  {k:'lavanda',n:'Lavanda',lab:'Susurro de lavanda',t:['Belleza','en la'],em:'calma.',ld:'Un momento de calma, envuelto en flores.',p:52,bg:'#4a2bb0',ink:'#ffffff',pet:['#b9a2ff','#8f6cf0','#ffffff'],rib:['#5a3fc0','#e3d8ff','#a68af0','#f4efff'],g:'Lavanda',tc:'#ffffff',info:[["Inspiración", "Lisianthus, anémonas y lavanda"], ["Tallos", "16"], ["Ocasión", "Para pensar en alguien"]],h:['lisianthus','anemona'],rays:1},
-  {k:'marea',n:'Marea',lab:'Hortensia serena',t:['Pureza','en cada'],em:'flor.',ld:'Lo simple también puede ser extraordinario.',p:56,bg:'#efe9df',ink:'#2b1b24',pet:['#a9c1ea','#ffffff','#7f9ad6'],rib:['#7f9ad6','#e6eefb','#a9c1ea','#ffffff'],g:'Hortensia',tc:'#5b4a63',info:[["Inspiración", "Hortensias azules y rosas blancas"], ["Tallos", "11"], ["Ocasión", "Condolencias y paz"]],h:['hortensia','rosablanca']},
-  {k:'champan',n:'Champán',lab:'Champán y melocotón',t:['Cada momento','merece'],em:'flores.',ld:'Para celebrar todo lo que importa.',p:60,bg:'#f4c3ad',ink:'#3a1d14',pet:['#ef8f6f','#ffd9c7','#d9673f'],rib:['#c8704f','#ffe4d6','#e99a78','#fff3ec'],g:'Champán',tc:'#7a3f2e',info:[["Inspiración", "Peonías y rosas melocotón"], ["Tallos", "15"], ["Ocasión", "Celebraciones"]],h:['peonia','rosablanca']}
+  {k:'pasion',n:'Pasión',lab:'Rosas eternas',t:['Amor','en plena'],em:'flor.',ld:'Hay sentimientos demasiado bellos para las palabras.',p:64,bg:'#f3e7e5',ink:'#3a1d24',pet:['#ff5c7f','#c2134a','#ffd0dc'],rib:['#6e0a28','#ff9db5','#c2184e','#ffd0dc'],g:'Rosas',tc:'#8e1f3d',info:[["Inspiración", "Rosas de tallo largo, nube y eucalipto"], ["Tallos", "12"], ["Ocasión", "Amor y aniversarios"]],h:['rosa','rosa']},
+  {k:'aurora',n:'Aurora',lab:'Sueño de peonías',t:['Suavidad','en cada'],em:'pétalo.',ld:'Un poco de suavidad. Un poco de magia.',p:58,bg:'#f6eef0',ink:'#3a2430',pet:['#f6a9c0','#fbd3df','#e57d9f'],rib:['#d77a99','#fde3ea','#ef9fb8','#fff4f7'],g:'Peonía',tc:'#7a4560',info:[["Inspiración", "Peonías, rosas de jardín y eucalipto"], ["Tallos", "15"], ["Ocasión", "Cumpleaños"]],h:['peonia','rosablanca']},
+  {k:'solsticio',n:'Solsticio',lab:'Girasoles de verano',t:['Luz de sol','en cada'],em:'girasol.',ld:'La alegría del verano, en tus manos.',p:45,bg:'#f5efe2',ink:'#3a2a10',pet:['#f39a1e','#ffcf3a','#ffffff'],rib:['#b07812','#ffe58a','#d9a72e','#fff2c4'],g:'Girasol',tc:'#7a5514',info:[["Inspiración", "Girasoles, margaritas y nube"], ["Tallos", "14"], ["Ocasión", "Agradecimiento"]],h:['girasol','girasol']},
+  {k:'lavanda',n:'Lavanda',lab:'Susurro de lavanda',t:['Belleza','en la'],em:'calma.',ld:'Un momento de calma, envuelto en flores.',p:52,bg:'#efebf3',ink:'#2f2740',pet:['#b9a2ff','#8f6cf0','#ffffff'],rib:['#5a3fc0','#e3d8ff','#a68af0','#f4efff'],g:'Lavanda',tc:'#5a4785',info:[["Inspiración", "Lisianthus, anémonas y lavanda"], ["Tallos", "16"], ["Ocasión", "Para pensar en alguien"]],h:['lisianthus','anemona'],rays:1},
+  {k:'marea',n:'Marea',lab:'Hortensia serena',t:['Pureza','en cada'],em:'flor.',ld:'Lo simple también puede ser extraordinario.',p:56,bg:'#eef0ef',ink:'#28303a',pet:['#a9c1ea','#ffffff','#7f9ad6'],rib:['#7f9ad6','#e6eefb','#a9c1ea','#ffffff'],g:'Hortensia',tc:'#4f5b6b',info:[["Inspiración", "Hortensias azules y rosas blancas"], ["Tallos", "11"], ["Ocasión", "Condolencias y paz"]],h:['hortensia','rosablanca']},
+  {k:'champan',n:'Champán',lab:'Champán y melocotón',t:['Cada momento','merece'],em:'flores.',ld:'Para celebrar todo lo que importa.',p:60,bg:'#f5ece6',ink:'#3a221a',pet:['#ef8f6f','#ffd9c7','#d9673f'],rib:['#c8704f','#ffe4d6','#e99a78','#fff3ec'],g:'Champán',tc:'#7a3f2e',info:[["Inspiración", "Peonías y rosas melocotón"], ["Tallos", "15"], ["Ocasión", "Celebraciones"]],h:['peonia','rosablanca']}
 ];
 const FIN={bg:'#f7f1ec',ink:'#2b1b24',pet:['#ff5c7f','#f6a9c0','#ffcf3a','#b9a2ff','#a9c1ea','#ef8f6f'],rib:['#d77a99','#fde3ea','#ef9fb8','#fff4f7']};
 const N=S.length;

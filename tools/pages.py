@@ -69,22 +69,22 @@ COL_CSS='''.phead{background:linear-gradient(160deg,#fdf6f8,#f8e6ec 55%,#e6eef7)
 .card h2 em{display:block;text-transform:none;font-style:italic;font-size:.8em}
 .card p{opacity:.86;margin:16px 0 0;font-size:15px}
 .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.card .tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.card .tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(43,27,36,.12)}
 .card .bot{margin-top:auto;position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .card .price{font:400 44px/1 'Cormorant Garamond',serif;margin-right:6px;white-space:nowrap}
 .card .cta{background:var(--k);color:var(--c)}
-.card .ghost{background:rgba(255,255,255,.18);color:var(--k);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.card .ghost{background:rgba(255,255,255,.6);color:var(--k);box-shadow:inset 0 0 0 1px rgba(43,27,36,.15)}
 .card.hide{display:none}
 .more{text-align:center}
 .more h2 em{font-style:italic;color:var(--rose)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:560px}.card .in{max-width:58%}.card img.b{height:66%}}
 @media(max-width:520px){.card .in{max-width:100%}.card img.b{height:48%;right:-8%}.card{min-height:640px}.card p{display:none}}'''
-B=[('pasion','Pasión','Rosas eternas','Amor en plena','flor.','Una docena de rosas rojas de tallo largo, en papel marfil y cinta vino.',64,'#a8103f','#ffffff',['amor','aniversario'],['rosa','rosa']),
-   ('aurora','Aurora','Peonías','Suavidad en cada','pétalo.','Peonías rosadas, rosas de jardín y eucalipto, en papel marfil.',58,'#dce8f5','#2b1b24',['cumpleanos','amor','celebracion'],['peonia','rosablanca']),
-   ('solsticio','Solsticio','Girasoles','Luz de sol en cada','girasol.','Girasoles, margaritas y nube, envueltos en papel kraft con cinta dorada.',45,'#f6d34f','#3a2608',['cumpleanos','agradecimiento','celebracion'],['girasol','girasol']),
-   ('lavanda','Lavanda','Lavanda','Belleza en la','calma.','Lisianthus lila, anémonas blancas y espigas de lavanda.',52,'#4a2bb0','#ffffff',['agradecimiento','condolencias'],['lisianthus','anemona']),
-   ('marea','Marea','Hortensias','Pureza en cada','flor.','Hortensias azules, rosas blancas y eucalipto con cinta celeste.',56,'#e6ecf3','#2b1b24',['condolencias','agradecimiento'],['hortensia','rosablanca']),
-   ('champan','Champán','Champán','Cada momento merece','flores.','Peonías y rosas color melocotón con cinta crema.',60,'#f4c3ad','#3a1d14',['aniversario','celebracion','cumpleanos'],['peonia','rosablanca'])]
+B=[('pasion','Pasión','Rosas eternas','Amor en plena','flor.','Una docena de rosas rojas de tallo largo, en papel marfil y cinta vino.',64,'#f3e7e5','#3a1d24',['amor','aniversario'],['rosa','rosa']),
+   ('aurora','Aurora','Peonías','Suavidad en cada','pétalo.','Peonías rosadas, rosas de jardín y eucalipto, en papel marfil.',58,'#f6eef0','#3a2430',['cumpleanos','amor','celebracion'],['peonia','rosablanca']),
+   ('solsticio','Solsticio','Girasoles','Luz de sol en cada','girasol.','Girasoles, margaritas y nube, envueltos en papel kraft con cinta dorada.',45,'#f5efe2','#3a2a10',['cumpleanos','agradecimiento','celebracion'],['girasol','girasol']),
+   ('lavanda','Lavanda','Lavanda','Belleza en la','calma.','Lisianthus lila, anémonas blancas y espigas de lavanda.',52,'#efebf3','#2f2740',['agradecimiento','condolencias'],['lisianthus','anemona']),
+   ('marea','Marea','Hortensias','Pureza en cada','flor.','Hortensias azules, rosas blancas y eucalipto con cinta celeste.',56,'#eef0ef','#28303a',['condolencias','agradecimiento'],['hortensia','rosablanca']),
+   ('champan','Champán','Champán','Cada momento merece','flores.','Peonías y rosas color melocotón con cinta crema.',60,'#f5ece6','#3a221a',['aniversario','celebracion','cumpleanos'],['peonia','rosablanca'])]
 TAG={'amor':'Amor','aniversario':'Aniversario','cumpleanos':'Cumpleaños','celebracion':'Celebración','agradecimiento':'Agradecimiento','condolencias':'Condolencias'}
 cards=''
 for i,(k,n,lab,t,em,d,p,c,ink,tags,hs) in enumerate(B):
@@ -115,7 +115,7 @@ fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria
   if(window.ScrollTrigger)ScrollTrigger.refresh()}));
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(c=>{gsap.fromTo(c.querySelector('img.b'),{yPercent:30,rotation:-10,scale:.8},{yPercent:0,rotation:0,scale:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 85%'}});
   gsap.fromTo(c.querySelectorAll('img.h'),{scale:0,rotation:-120},{scale:1,rotation:0,duration:1.2,ease:'back.out(1.7)',stagger:.12,delay:.3,scrollTrigger:{trigger:c,start:'top 85%'}})})}'''
-page('coleccion','coleccion','Colección','Los seis ramos de Pétalo por ocasión, con precio.','#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff','#a8103f',COL_CSS,COL_BODY,COL_JS)
+page('coleccion','coleccion','Colección','Los seis ramos de Pétalo por ocasión, con precio.','#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff','#7a4560',COL_CSS,COL_BODY,COL_JS)
 
 # ---------------- Arma tu ramo ----------------
 ARMA_CSS='''.phead{background:linear-gradient(160deg,#f3eefb,#ece5f7 55%,#fbf4f6);padding-bottom:20px}
@@ -227,7 +227,7 @@ $('#surprise').onclick=()=>{picks=[];tied=false;rebuild();const set=[0,2,4,0,3,5
 $('#order').onclick=()=>{location.href='../pedidos/?msg='+encodeURIComponent(`Ramo personalizado: ${$('#bList').textContent}. Total ${$('#bTotal').textContent}.`)};
 refresh();setBow(0);
 setTimeout(()=>$('#surprise').click(),motion?900:0);'''
-page('arma-tu-ramo','arma','Arma tu ramo','Arma tu propio ramo flor por flor y pídelo para hoy.','#b9a2ff,#f6a9c0,#ffcf3a','#4a2bb0',ARMA_CSS,ARMA_BODY,ARMA_JS)
+page('arma-tu-ramo','arma','Arma tu ramo','Arma tu propio ramo flor por flor y pídelo para hoy.','#b9a2ff,#f6a9c0,#ffcf3a','#5a4785',ARMA_CSS,ARMA_BODY,ARMA_JS)
 
 # ---------------- Nosotros ----------------
 NOS_CSS='''.phead{background:linear-gradient(160deg,#fdf6f8,#f8e6ec 50%,#e6eef7)}
@@ -285,9 +285,9 @@ NOS_BODY='''<section class="phead"><div class="wrap">
 <section class="band"><div class="wrap">
   <h2 class="reveal">Lo que nos importa</h2>
   <div class="vals">
-    <div class="reveal" style="--c:#a8103f;--k:#fff"><h3>Frescura</h3><p>Flor de temporada, cortada el mismo día. Si no está perfecta, no sale.</p></div>
-    <div class="reveal" data-d=".1" style="--c:#4a2bb0;--k:#fff"><h3>Hecho a mano</h3><p>Ningún ramo es igual a otro: se compone para tu momento.</p></div>
-    <div class="reveal" data-d=".2" style="--c:#f6d34f;--k:#3a2608"><h3>Puntualidad</h3><p>Pedidos antes de las 2:00 p. m. llegan hoy mismo.</p></div>
+    <div class="reveal" style="--c:#f3e7e5;--k:#3a1d24"><h3>Frescura</h3><p>Flor de temporada, cortada el mismo día. Si no está perfecta, no sale.</p></div>
+    <div class="reveal" data-d=".1" style="--c:#efebf3;--k:#2f2740"><h3>Hecho a mano</h3><p>Ningún ramo es igual a otro: se compone para tu momento.</p></div>
+    <div class="reveal" data-d=".2" style="--c:#f5efe2;--k:#3a2a10"><h3>Puntualidad</h3><p>Pedidos antes de las 2:00 p. m. llegan hoy mismo.</p></div>
   </div>
   <p style="margin-top:36px"><a class="cta" href="../coleccion/">Ver la colección</a></p>
 </div></section>'''
