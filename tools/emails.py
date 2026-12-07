@@ -59,7 +59,7 @@ templates.append({
     'subject': 'Una web de flores que se siente como un comercial',
     'preheader': 'Ábrela en tu teléfono: cada ramo con su pantalla, su precio y pedido directo por WhatsApp.',
     'blocks': [
-        img('hero.jpg', 'Demo Pétalo en computadora y teléfono', utm('/', c)),
+        img('g-mesa.jpg', 'Ramo de rosas y peonías junto a un teléfono con la web de la floristería', utm('/', c)),
         sp(6),
         h('Tus ramos merecen más que un post de Instagram'),
         t('<p>Hola, te escribe el equipo de Qiu Agency.</p>'
@@ -68,6 +68,8 @@ templates.append({
           'WhatsApp ya escrito. Nada de responder «¿precio?» veinte veces al día.</p>'
           '<p>Tómate 30 segundos y ábrela en tu teléfono:</p>'),
         btn('Ver la demo en vivo', utm('/', c)),
+        sp(4),
+        img('hero.jpg', 'Demo Pétalo en computadora y teléfono', utm('/', c)),
         sp(8),
         {'type': 'columns',
          'left_img': IMG + 'col.jpg',
@@ -95,7 +97,7 @@ templates.append({
     'subject': 'San Valentín cae domingo: ¿tu catálogo está listo?',
     'preheader': 'Si firmamos antes del 22 de enero, tu web está publicada antes del 14 de febrero.',
     'blocks': [
-        img('val.jpg', '14 de febrero: San Valentín 2027', utm('/', c)),
+        img('g-valentin.jpg', '14 de febrero: San Valentín 2027', utm('/', c)),
         sp(6),
         h('Que San Valentín te encuentre con la web lista'),
         t('<p>Hola de nuevo. Hace unos días te mostramos <strong>Pétalo</strong>, la demo de web cinematográfica '
@@ -139,7 +141,7 @@ templates.append({
     'subject': 'Tres formas de tener tu web de flores (desde $450)',
     'preheader': 'Esencial, Cinematográfico o Premium. Tu dominio, tus fotos y tus textos son tuyos.',
     'blocks': [
-        {'type': 'columns', 'left_img': IMG + 'col.jpg', 'left_html': '', 'right_img': IMG + 'arma.jpg', 'right_html': ''},
+        img('g-paquetes.jpg', 'Tres ramos: Esencial, Cinematográfico y Premium', utm('/propuesta/', c)),
         sp(4),
         h('Elige el tamaño que necesita tu floristería'),
         t('<p>Te dejamos los tres paquetes de <strong>Pétalo</strong>, con precios en dólares. El Cinematográfico es '

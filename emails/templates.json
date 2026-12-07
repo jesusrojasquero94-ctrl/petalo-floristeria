@@ -17,8 +17,8 @@
    "blocks": [
     {
      "type": "image",
-     "src": "https://flores.qiuagency.com/emails/img/hero.jpg",
-     "alt": "Demo Pétalo en computadora y teléfono",
+     "src": "https://flores.qiuagency.com/emails/img/g-mesa.jpg",
+     "alt": "Ramo de rosas y peonías junto a un teléfono con la web de la floristería",
      "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=presentacion",
      "width": 100,
      "align": "center"
@@ -49,6 +49,18 @@
      "full": false,
      "color": "",
      "text_color": ""
+    },
+    {
+     "type": "spacer",
+     "height": 4
+    },
+    {
+     "type": "image",
+     "src": "https://flores.qiuagency.com/emails/img/hero.jpg",
+     "alt": "Demo Pétalo en computadora y teléfono",
+     "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=presentacion",
+     "width": 100,
+     "align": "center"
     },
     {
      "type": "spacer",
@@ -112,7 +124,7 @@
    "blocks": [
     {
      "type": "image",
-     "src": "https://flores.qiuagency.com/emails/img/val.jpg",
+     "src": "https://flores.qiuagency.com/emails/img/g-valentin.jpg",
      "alt": "14 de febrero: San Valentín 2027",
      "url": "https://flores.qiuagency.com/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=san-valentin",
      "width": 100,
@@ -196,11 +208,12 @@
    "preheader": "Esencial, Cinematográfico o Premium. Tu dominio, tus fotos y tus textos son tuyos.",
    "blocks": [
     {
-     "type": "columns",
-     "left_img": "https://flores.qiuagency.com/emails/img/col.jpg",
-     "left_html": "",
-     "right_img": "https://flores.qiuagency.com/emails/img/arma.jpg",
-     "right_html": ""
+     "type": "image",
+     "src": "https://flores.qiuagency.com/emails/img/g-paquetes.jpg",
+     "alt": "Tres ramos: Esencial, Cinematográfico y Premium",
+     "url": "https://flores.qiuagency.com/propuesta/?utm_source=email&utm_medium=qiu-os&utm_campaign=petalo-floristerias&utm_content=paquetes",
+     "width": 100,
+     "align": "center"
     },
     {
      "type": "spacer",
