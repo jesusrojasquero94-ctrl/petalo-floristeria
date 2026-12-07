@@ -20,12 +20,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .nav.solid{background:linear-gradient(rgba(251,244,246,.92),rgba(251,244,246,0))}
 .logo{font:400 32px/1 'Cormorant Garamond',serif;text-decoration:none;letter-spacing:-.01em}
 .logo span{color:var(--rose)}
-.nav nav{display:flex;gap:4px;margin-inline-start:auto;padding:5px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.nav.solid nav{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
-.nav nav a{text-decoration:none;font-size:14px;padding:8px 16px;border-radius:999px;transition:background .25s}
-.nav nav a:hover{background:rgba(255,255,255,.35)}
-.nav nav a[aria-current=page]{background:var(--navc,var(--ink));color:var(--navb,#fff)}
-.nav .cta{background:var(--navc,var(--ink));color:var(--navb,#fff)}
+.nav nav{display:flex;gap:30px;margin-inline-start:auto}
+.nav nav a{text-decoration:none;font-size:14px;letter-spacing:.02em;padding:10px 0;position:relative;opacity:.9}
+.nav nav a::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav nav a:hover::after,.nav nav a[aria-current=page]::after{transform:scaleX(1)}
+.nav .cta{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor;min-height:42px;padding:0 20px;font-weight:600;font-size:13px;letter-spacing:.06em}
+.nav .cta:hover{background:var(--navc,var(--ink));color:var(--navb,#fff)}
 .menu{display:none;margin-inline-start:auto;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;color:var(--ink);font:700 13px Manrope,sans-serif}
 @media(max-width:860px){
   .nav nav{display:none;position:fixed;inset:76px 16px auto;flex-direction:column;background:#fff!important;padding:10px;border-radius:24px;box-shadow:0 20px 60px -20px rgba(60,30,40,.4)!important;color:var(--ink)}
