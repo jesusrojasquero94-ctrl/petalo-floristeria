@@ -1,0 +1,214 @@
+{
+ "productos": [
+  {
+   "id": "pasion",
+   "nombre": "Pasión",
+   "categoria": "ramo",
+   "categoria_nombre": "Ramos",
+   "resumen": "Una docena de rosas rojas de tallo largo, nube y eucalipto.",
+   "descripcion": "Una docena de rosas rojas de tallo largo, nube y eucalipto.",
+   "precio": 64,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/pasion.webp"
+   ],
+   "etiqueta": "Más pedido",
+   "guia_tallas": "",
+   "destacado": true,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-PASION",
+     "talla": "",
+     "color": "",
+     "precio": 64,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  },
+  {
+   "id": "aurora",
+   "nombre": "Aurora",
+   "categoria": "ramo",
+   "categoria_nombre": "Ramos",
+   "resumen": "Peonías rosadas, rosas de jardín y eucalipto.",
+   "descripcion": "Peonías rosadas, rosas de jardín y eucalipto.",
+   "precio": 58,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/aurora.webp"
+   ],
+   "etiqueta": "",
+   "guia_tallas": "",
+   "destacado": false,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-AURORA",
+     "talla": "",
+     "color": "",
+     "precio": 58,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  },
+  {
+   "id": "solsticio",
+   "nombre": "Solsticio",
+   "categoria": "ramo",
+   "categoria_nombre": "Ramos",
+   "resumen": "Girasoles, margaritas y nube en papel kraft.",
+   "descripcion": "Girasoles, margaritas y nube en papel kraft.",
+   "precio": 45,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/solsticio.webp"
+   ],
+   "etiqueta": "",
+   "guia_tallas": "",
+   "destacado": false,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-SOLSTICIO",
+     "talla": "",
+     "color": "",
+     "precio": 45,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  },
+  {
+   "id": "lavanda",
+   "nombre": "Lavanda",
+   "categoria": "ramo",
+   "categoria_nombre": "Ramos",
+   "resumen": "Lisianthus lila, anémonas blancas y lavanda.",
+   "descripcion": "Lisianthus lila, anémonas blancas y lavanda.",
+   "precio": 52,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/lavanda.webp"
+   ],
+   "etiqueta": "",
+   "guia_tallas": "",
+   "destacado": false,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-LAVANDA",
+     "talla": "",
+     "color": "",
+     "precio": 52,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  },
+  {
+   "id": "marea",
+   "nombre": "Marea",
+   "categoria": "ramo",
+   "categoria_nombre": "Ramos",
+   "resumen": "Hortensias azules, rosas blancas y eucalipto.",
+   "descripcion": "Hortensias azules, rosas blancas y eucalipto.",
+   "precio": 56,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/marea.webp"
+   ],
+   "etiqueta": "",
+   "guia_tallas": "",
+   "destacado": false,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-MAREA",
+     "talla": "",
+     "color": "",
+     "precio": 56,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  },
+  {
+   "id": "champan",
+   "nombre": "Champán",
+   "categoria": "ramo",
+   "categoria_nombre": "Ramos",
+   "resumen": "Peonías y rosas color melocotón.",
+   "descripcion": "Peonías y rosas color melocotón.",
+   "precio": 60,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/champan.webp"
+   ],
+   "etiqueta": "",
+   "guia_tallas": "",
+   "destacado": false,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-CHAMPAN",
+     "talla": "",
+     "color": "",
+     "precio": 60,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  }
+ ],
+ "ajustes": {
+  "tienda": "petalo",
+  "nombre": "Pétalo Atelier Floral",
+  "pagar": "https://qiuos.page.gd/tienda/pagar",
+  "seguir": "https://qiuos.page.gd/tienda/pedido",
+  "entregas": {
+   "delivery": "Delivery a domicilio",
+   "retiro": "Retiro en el atelier"
+  },
+  "delivery": 5,
+  "delivery_gratis_desde": 0,
+  "zona": "Caracas",
+  "retiro": "Atelier Pétalo, Av. Principal, Caracas · lunes a sábado de 8:00 a. m. a 7:00 p. m.",
+  "whatsapp": "584248831167",
+  "corte": "14:00",
+  "cerrado": "0",
+  "horarios": {
+   "manana": "Mañana · 9:00 a. m. a 12:00 m.",
+   "tarde": "Tarde · 12:00 m. a 4:00 p. m.",
+   "noche": "Final de la tarde · 4:00 a 7:00 p. m."
+  },
+  "activa": true
+ },
+ "respaldo": true
+}

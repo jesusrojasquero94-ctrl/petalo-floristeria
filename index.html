@@ -84,7 +84,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ld{font-size:16px;opacity:.82;max-width:34ch;margin:26px 0 30px}
 .txt .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .xp{display:inline-flex;align-items:center;gap:16px;min-height:44px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}.xp i{position:relative;width:64px;height:1px;background:currentColor;transition:width .4s cubic-bezier(.2,.8,.2,1)}.xp i::after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}.xp:hover i{width:96px}.pr{font-size:13px;opacity:.7;margin-left:18px}
-.stage .cta{background:var(--sk,#fff);color:var(--sb,#a8103f)}.stage .cta b{color:inherit}
+.stage .cta{background:var(--sk,#fff);color:var(--sb,#a8103f)}.stage .cta b{color:inherit}.stage .txt .row{gap:22px}
 .stage .ghost{background:rgba(255,255,255,.16);color:currentColor;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .cnt{position:absolute;left:max(5vw,16px);bottom:30px;z-index:5;font:400 34px/1 'Cormorant Garamond',serif;letter-spacing:.02em}.cnt small{font-size:16px;opacity:.7;margin-left:6px}
 .sld{position:absolute;left:50%;bottom:34px;translate:-50% 0;z-index:5;display:flex;align-items:center;gap:14px}
@@ -129,7 +129,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <p class="scr" aria-hidden="true">Desliza para explorar</p>
   <canvas id="storm" aria-hidden="true"></canvas>
 </section>
-<p class="sample" style="text-align:center;margin:12px 0 0">Ramos y precios de ejemplo · Fotos creadas con Higgsfield</p>
+<p class="sample" style="text-align:center;margin:12px 0 0">Entrega el mismo día en Caracas · Pago seguro en línea · Fotos creadas con Higgsfield</p>
 
 <style>
 .intro2 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
@@ -181,6 +181,7 @@ footer{background:#eef2f8}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/tienda.js" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -206,7 +207,7 @@ const stage=$('.stage'),bqs=$('#bqs'),txt=$('#txt');
 bqs.innerHTML=S.map((s,i)=>`<img class="bq" data-i="${i}" src="img/${s.k}.webp" alt="Ramo ${s.n}" width="900" height="1100">`+s.h.map((h,j)=>`<img class="sfl" data-i="${i}" src="img/h-${h}.webp" alt="" width="260" height="260" style="--s:${j?96:128}px;left:${j?86:44}%;top:${j?24:16}%">`).join('')).join('');
 $('#fin').innerHTML=[['solsticio',16,44,-9],['aurora',31,50,-5],['lavanda',50,58,0],['pasion',50,56,0],['marea',69,50,5],['champan',84,46,9]].map(([k,x,h,r],i)=>`<img src="img/${k}.webp" alt="" data-x="${x}" data-h="${h}" data-r="${r}" style="left:${x}%;height:${h}svh;z-index:${i===3?5:i===2?1:3};${i===2?'bottom:12svh':''}">`).join('');
 $('#dots').innerHTML=[...S.map(s=>s.n),'Seis ramos'].map((n,i)=>`<i title="${n}"></i>`).join('');
-function textHTML(s,i){return `<p class="lab"><b>0${i+1}</b><i></i>${s.lab}</p><h${i?2:1} class="ttl">${s.t.map(l=>`<span>${l}</span>`).join('')}<em>${s.em}</em></h${i?2:1}><p class="ld">${s.ld}</p><div class="row"><a class="xp" href="coleccion/">Descubre la colección <i></i></a></div>`}
+function textHTML(s,i){return `<p class="lab"><b>0${i+1}</b><i></i>${s.lab}</p><h${i?2:1} class="ttl">${s.t.map(l=>`<span>${l}</span>`).join('')}<em>${s.em}</em></h${i?2:1}><p class="ld">${s.ld}</p><div class="row"><button type="button" class="cta" data-add="${s.k}">Agregar&nbsp;·&nbsp;<span data-price="${s.k}">$${s.p}</span></button><a class="xp" href="coleccion/">Colección <i></i></a></div>`}
 txt.addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(b){const s=S[b.dataset.want];orderWith(`Ramo ${s.n} ($${s.p}).`)}});
 
 /* ---------- pétalos ambientales ---------- */
@@ -303,7 +304,7 @@ function orderWith(t){location.href='pedidos/?msg='+encodeURIComponent(t)}
 /* ---------- coreografía ---------- */
 if(!motion){
   ribDraw=1;
-  stage.outerHTML=`<section class="band" id="inicio" style="background:#f7f1ec"><div class="wrap"><h1 style="font-size:clamp(44px,6vw,80px)">El arte de las <em style="color:var(--rose)">flores</em></h1><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:40px">${S.map(s=>`<article style="background:${s.bg};color:${s.ink};border-radius:24px;padding:24px"><img src="img/${s.k}.webp" alt="Ramo ${s.n}" style="width:100%;height:auto"><h3 style="font-size:34px;margin-top:12px">${s.n}</h3><p>${s.ld}</p><b>$${s.p}</b></article>`).join('')}</div></div></section>`;
+  stage.outerHTML=`<section class="band" id="inicio" style="background:#f7f1ec"><div class="wrap"><h1 style="font-size:clamp(44px,6vw,80px)">El arte de las <em style="color:var(--rose)">flores</em></h1><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:40px">${S.map(s=>`<article style="background:${s.bg};color:${s.ink};border-radius:24px;padding:24px"><img src="img/${s.k}.webp" alt="Ramo ${s.n}" style="width:100%;height:auto"><h3 style="font-size:34px;margin-top:12px">${s.n}</h3><p>${s.ld}</p><p style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b data-price="${s.k}">$${s.p}</b><button type="button" class="cta" data-add="${s.k}" style="background:${s.ink};color:#fff">Agregar</button></p></article>`).join('')}</div></div></section>`;
   document.documentElement.style.setProperty('--navc','#2b1b24');draw(0);
 }else{
   gsap.registerPlugin(ScrollTrigger);

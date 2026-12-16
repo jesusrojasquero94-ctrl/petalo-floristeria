@@ -41,6 +41,7 @@ def page(slug,key,title,desc,petals,cur,css,body,js):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/tienda.js" defer></script>
 <script>
 {{
 {js}
@@ -95,7 +96,7 @@ for i,(k,n,lab,t,em,d,p,c,ink,tags,hs) in enumerate(B):
   <p class="gw" aria-hidden="true">{n}</p>{hh}
   <img class="b" src="../img/{k}.webp" alt="Ramo {n}" width="900" height="1100" loading="lazy">
   <div class="in"><small><i></i>0{i+1} — {lab}</small><h2>{t}<em>{em}</em></h2><p>{d}</p><div class="tags">{''.join(f'<span>{TAG[x]}</span>' for x in tags)}</div></div>
-  <div class="bot"><span class="price">${p}</span><a class="cta" href="../pedidos/?ramo={n}">Lo quiero</a><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
+  <div class="bot"><span class="price" data-price="{k}">${p}</span><button type="button" class="cta" data-add="{k}">Agregar al pedido</button><a class="ghost" href="../arma-tu-ramo/">Personalizar</a></div>
 </article>
 '''
 COL_BODY=f'''<section class="phead"><div class="wrap">
@@ -108,7 +109,7 @@ COL_BODY=f'''<section class="phead"><div class="wrap">
 </div></section>
 <section class="band" style="padding-top:20px"><div class="wrap grid" id="grid">
 {cards}</div>
-<p class="sample" style="text-align:center;margin-top:18px">Ramos y precios de ejemplo · Fotos creadas con Higgsfield</p></section>
+<p class="sample" style="text-align:center;margin-top:18px">Entrega el mismo día en Caracas en pedidos antes de las 2:00 p. m. · Pago seguro en línea · Fotos creadas con Higgsfield</p></section>
 <section class="band more"><div class="wrap"><h2 class="reveal">¿No encuentras el tuyo? <em>Ármalo tú.</em></h2><p class="mute reveal" data-d=".1" style="margin:18px auto 26px;max-width:40ch">Elige flor por flor, el color de la cinta y mira el total al instante.</p><a class="cta reveal" data-d=".2" href="../arma-tu-ramo/">Arma tu ramo</a></div></section>'''
 COL_JS='''const fs=[...document.querySelectorAll('.filters button')],cs=[...document.querySelectorAll('.card')];
 fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
@@ -300,53 +301,77 @@ page('nosotros','nosotros','Nosotros','Conoce Pétalo: un atelier floral que com
 
 # ---------------- Pedidos ----------------
 PED_CSS='''.phead{background:linear-gradient(160deg,#fdf8f9,#eef2f8);padding-bottom:30px}
-.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.ogrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
 .info{margin:0}
 .info div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .info dt{color:var(--mute)}.info dd{margin:0}
-.pick{display:flex;gap:16px;align-items:center;margin-top:28px;padding:16px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.pick img{width:84px;height:auto}
-.pick b{font:400 30px/1 'Cormorant Garamond',serif;display:block}
-form{display:grid;gap:16px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:32px;padding:clamp(20px,3vw,36px);box-shadow:0 30px 80px -50px rgba(120,60,80,.4)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-input,textarea,select{font:16px Manrope,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:130px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--rose);outline:none}
-#formMsg{margin:0;font-size:15px;min-height:1.5em;color:#3f7a3a}
-@media(max-width:820px){.ogrid,.two{grid-template-columns:minmax(0,1fr)}}'''
-PED_BODY='''<section class="phead"><div class="wrap">
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:400 24px/1 'Cormorant Garamond',serif}
+.steps b{display:block;font:400 26px/1.1 'Cormorant Garamond',serif}
+.steps span{color:var(--mute);font-size:15px}
+.shop{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:32px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 80px -50px rgba(120,60,80,.4)}
+.shop h2{font-size:clamp(34px,3.4vw,48px)}
+.shop>p{color:var(--mute);margin:10px 0 22px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pk{display:grid;grid-template-rows:auto 1fr auto;gap:6px;padding:12px 12px 14px;border-radius:22px;background:var(--c);color:var(--k);text-align:left}
+.pk img{width:100%;height:150px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.16));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pk:hover img{transform:translateY(-6px) rotate(-3deg)}
+.pk b{font:400 26px/1 'Cormorant Garamond',serif}
+.pk .r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pk .r span{font:400 22px/1 'Cormorant Garamond',serif}
+.pk button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--k);color:#fff;font:700 13px Manrope,sans-serif;cursor:pointer}
+.shop .go{display:flex;width:100%;margin-top:20px}
+.custom{margin-top:18px;padding:18px;border-radius:22px;background:#f3eef7}
+.custom p{margin:6px 0 14px;font:italic 400 20px/1.3 'Cormorant Garamond',serif}
+.track{text-align:center}
+.track p{max-width:52ch;margin:16px auto 0;color:var(--mute)}
+.track ol{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:28px 0 0}
+.track li{padding:10px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px}
+@media(max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}'''
+PICKS=''.join(f'''<div class="pk" style="--c:{c};--k:{ink}"><img src="../img/{k}.webp" alt="Ramo {n}" width="900" height="1100" loading="lazy"><b>{n}</b><div class="r"><span data-price="{k}">${p}</span><button type="button" data-add="{k}" aria-label="Agregar {n}">Agregar</button></div></div>''' for (k,n,lab,t,em,d,p,c,ink,tags,hs) in B)
+PED_BODY=f'''<section class="phead"><div class="wrap">
   <p class="lab"><i></i>Pedidos</p>
   <h1 class="reveal">Haz tu<em>pedido.</em></h1>
-  <p class="reveal" data-d=".1">Cuéntanos para quién es y qué quieres decir. Te confirmamos disponibilidad y hora de entrega.</p>
+  <p class="reveal" data-d=".1">Elige tus flores, la fecha y el mensaje de la tarjeta. Pagas en línea y te avisamos cuando tu ramo va en camino.</p>
 </div></section>
 <section class="band" style="padding-top:20px"><div class="wrap ogrid">
   <div class="reveal">
     <dl class="info">
-      <div><dt>Horario</dt><dd>Lunes a sábado, 8:00 a. m. a 7:00 p. m.</dd></div>
       <div><dt>Entregas</dt><dd>El mismo día en pedidos antes de las 2:00 p. m.</dd></div>
-      <div><dt>WhatsApp</dt><dd>+58 412 000 0000</dd></div>
-      <div><dt>Atelier</dt><dd>Av. Principal, Caracas</dd></div>
+      <div><dt>Delivery</dt><dd id="pDel">Caracas · US$ 5</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a sábado, 8:00 a. m. a 7:00 p. m.</dd></div>
+      <div><dt>Pago</dt><dd>Tarjeta, PayPal, Zelle, Pago Móvil o Binance</dd></div>
+      <div><dt>WhatsApp</dt><dd><a id="pWa" href="#" target="_blank" rel="noopener">Escríbenos</a></dd></div>
     </dl>
-    <p class="sample">Datos de contacto de ejemplo: cámbialos por los tuyos.</p>
-    <div class="pick" id="pick" hidden><img id="pickImg" alt="" width="84" height="100"><div><span class="mute">Ramo elegido</span><b id="pickName"></b></div></div>
+    <ol class="steps">
+      <li><div><b>Elige tus flores</b><span>Uno o varios ramos, para hoy o para la fecha que quieras.</span></div></li>
+      <li><div><b>Escribe la tarjeta y paga</b><span>Eliges el horario, quién recibe y pagas en línea de forma segura.</span></div></li>
+      <li><div><b>Sigue tu pedido</b><span>Te llega un enlace por correo: pago confirmado, armando tu ramo, en camino y entregado.</span></div></li>
+    </ol>
   </div>
-  <form id="form" class="reveal" data-d=".1" novalidate>
-    <div class="two"><label>Tu nombre<input id="fName" autocomplete="name" required></label><label>Teléfono<input id="fTel" type="tel" autocomplete="tel" required></label></div>
-    <div class="two"><label>Fecha de entrega<input id="fDate" type="date" required></label><label>Ocasión<select id="fOcc"><option>Cumpleaños</option><option>Aniversario</option><option>Agradecimiento</option><option>Condolencias</option><option>Solo porque sí</option></select></label></div>
-    <label>Ramo y mensaje para la tarjeta<textarea id="fMsg" placeholder="Ej.: Ramo Aurora. Tarjeta: Feliz cumpleaños, mamá."></textarea></label>
-    <button class="cta" type="submit">Enviar pedido</button>
-    <p id="formMsg" role="status"></p>
-  </form>
+  <div class="shop reveal" data-d=".1">
+    <h2>Tus flores</h2>
+    <p>Toca «Agregar» en los ramos que quieras. Los ajustas en tu pedido antes de pagar.</p>
+    <div class="custom" id="custom" hidden><span class="mute">Tu ramo personalizado</span><p id="customTxt"></p><a class="cta" id="customWa" href="#" target="_blank" rel="noopener">Pedirlo por WhatsApp</a></div>
+    <div class="picks">{PICKS}</div>
+    <button type="button" class="cta go" data-open-cart>Ver mi pedido y pagar</button>
+  </div>
+</div></section>
+<section class="band track" id="seguir"><div class="wrap">
+  <h2 class="reveal">¿Ya hiciste tu <em style="font-style:italic;color:var(--rose)">pedido?</em></h2>
+  <p class="reveal" data-d=".1">Cuando pagas te enviamos un correo con el enlace de tu pedido. Ahí ves en qué va y, si el pago no pasó, puedes pagar de otra forma.</p>
+  <ol class="reveal" data-d=".2"><li>Pago confirmado</li><li>Armando tu ramo</li><li>En camino</li><li>Entregado</li></ol>
+  <p class="reveal" data-d=".25">¿No encuentras el correo? <a id="trackWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> con tu número de pedido.</p>
 </div></section>'''
 PED_JS='''const $=s=>document.querySelector(s);
-const q=new URLSearchParams(location.search),R={'Pasión':['pasion',64],'Aurora':['aurora',58],'Solsticio':['solsticio',45],'Lavanda':['lavanda',52],'Marea':['marea',56],'Champán':['champan',60]};
+const q=new URLSearchParams(location.search),R={'Pasión':'pasion','Aurora':'aurora','Solsticio':'solsticio','Lavanda':'lavanda','Marea':'marea','Champán':'champan'};
 const ramo=q.get('ramo'),msg=q.get('msg');
-if(ramo&&R[ramo]){$('#fMsg').value=`Ramo ${ramo} ($${R[ramo][1]}). Tarjeta: `;$('#pick').hidden=false;$('#pickImg').src='../img/'+R[ramo][0]+'.webp';$('#pickName').textContent=`${ramo} · $${R[ramo][1]}`}
-else if(msg){$('#fMsg').value=msg.slice(0,600)+' Tarjeta: '}
-const td=new Date();$('#fDate').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),t=$('#fTel').value.trim(),d=$('#fDate').value,m=$('#formMsg');
-  if(!n||!t||!d){m.style.color='#b0303a';m.textContent='Completa tu nombre, teléfono y fecha de entrega.';return}
-  m.style.color='';m.textContent=`Gracias, ${n}. Este formulario es una demo y aún no envía pedidos: conéctalo a tu WhatsApp o correo para recibirlos.`});'''
-page('pedidos','pedidos','Pedidos','Haz tu pedido en Pétalo: elige tu ramo, la fecha y el mensaje de la tarjeta. Entrega el mismo día en pedidos antes de las 2:00 p. m.','#f6a9c0,#a9c1ea,#fbd3df','#2b1b24',PED_CSS,PED_BODY,PED_JS)
+const wa=t=>window.Petalo&&Petalo.whatsapp(t)||'https://wa.me/584248831167?text='+encodeURIComponent(t);
+function links(){$('#pWa').href=wa('Hola Pétalo, quiero hacer un pedido.');$('#trackWa').href=wa('Hola Pétalo, quiero saber de mi pedido PT-');
+  const st=window.Petalo&&Petalo.settings();if(st&&st.zona)$('#pDel').textContent=st.zona+' · '+(Number(st.delivery)>0?'US$ '+st.delivery:'gratis')+' · o retiro en el atelier'}
+document.addEventListener('petalo:tienda',links);links();
+if(ramo&&R[ramo])addEventListener('load',()=>window.Petalo&&Petalo.add(R[ramo]));
+if(msg){$('#custom').hidden=false;$('#customTxt').textContent=msg.slice(0,600);const go=()=>{$('#customWa').href=wa('Hola Pétalo, quiero este ramo: '+msg.slice(0,600))};go();document.addEventListener('petalo:tienda',go)}'''
+page('pedidos','pedidos','Pedidos','Haz tu pedido en Pétalo: elige tu ramo, la fecha y el mensaje de la tarjeta, paga en línea y sigue tu entrega. El mismo día en pedidos antes de las 2:00 p. m.','#f6a9c0,#a9c1ea,#fbd3df','#2b1b24',PED_CSS,PED_BODY,PED_JS)
 print('ok')
