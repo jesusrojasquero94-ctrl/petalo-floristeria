@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pétalo · Atelier floral en Venezuela</title>
-<meta name="description" content="Ramos de autor hechos a mano con flor de temporada y entrega el mismo día: rosas, peonías, girasoles, lavanda, hortensias y más. Arma tu ramo y pídelo hoy.">
+<meta name="description" content="Ramos de autor hechos a mano con flor de temporada y entrega el mismo día. Nuevo: Promesa, doce rosas rojas con sortija en su estuche para el momento del sí. Pide y paga en línea.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://flores.qiuagency.com/">
 <meta name="theme-color" content="#f3e7e5">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* VOICE: un comercial de flores: cada ramo, una escena; pocas palabras y enormes.
-   IDEA: seis universos florales que se suceden con tormentas de pétalos y terminan armándose juntos.
+   IDEA: siete universos florales (abre Promesa, el ramo con sortija) que se suceden con tormentas de pétalos y terminan armándose juntos.
    PICTURE: ramos fotografiados (Higgsfield) recortados, flotando sobre colores saturados.
    COLOUR+TYPE: un color pleno por ramo (magenta, celeste, mantequilla, violeta, marfil, melocotón); Cormorant Garamond + Manrope.
    LAYOUT: un escenario fijo a pantalla completa que cambia de escena con el scroll; luego armador, proceso y pedido. */
@@ -105,12 +105,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .fintx .ttl span{color:#b4607e}.fintx .ttl em{font-size:1em;color:#c9a24a}.fintx .ttl.b2 em{color:#d9708f}
 .fintx .row{justify-content:center;margin-top:20px;pointer-events:auto}
 .static .stage{height:auto;min-height:0}
-@media(max-width:860px){.bq{left:50%;top:36svh;height:50svh}.info,.scr{display:none}.cnt{bottom:18px;font-size:26px}.sld{left:auto;right:12px;translate:none;bottom:14px}.sld .bars{display:none}.txt{top:auto;bottom:78px;translate:none;width:auto;right:max(5vw,16px)}.ttl{font-size:clamp(40px,11vw,60px)}.ld{display:none}.ghostw{left:50%}.ghostw{top:30%;font-size:42vw}.glow{left:50%;top:34%}.fintx{top:12svh}.fin img{height:auto!important;width:36vw}}
+@media(max-width:860px){.sfl[data-i="0"]{display:none}.bq{left:50%;top:36svh;height:50svh}.info,.scr{display:none}.cnt{bottom:18px;font-size:26px}.sld{left:auto;right:12px;translate:none;bottom:14px}.sld .bars{display:none}.txt{top:auto;bottom:78px;translate:none;width:auto;right:max(5vw,16px)}.ttl{font-size:clamp(40px,11vw,60px)}.ld{display:none}.ghostw{left:50%}.ghostw{top:30%;font-size:42vw}.glow{left:50%;top:34%}.fintx{top:12svh}.fin img{height:auto!important;width:36vw}}
 </style>
 <section class="stage" id="inicio" aria-label="Colección de ramos">
   <div class="rays"></div>
   <div class="glow"></div>
-  <p class="ghostw" aria-hidden="true" id="ghost">ROSAS</p>
+  <p class="ghostw" aria-hidden="true" id="ghost">Promesa</p>
   <svg class="ring" id="ringB" aria-hidden="true">
     <defs><linearGradient id="satG" x1="0" y1="0" x2="1" y2="0"><stop id="sg1" offset="0" stop-color="#7a0b2c"/><stop id="sg2" offset=".3" stop-color="#ff9db5"/><stop id="sg3" offset=".55" stop-color="#c2184e"/><stop id="sg4" offset=".8" stop-color="#ffd0dc"/><stop id="sg5" offset="1" stop-color="#7a0b2c"/></linearGradient></defs>
     <path id="rb" fill="url(#satG)" opacity=".92"/><path id="rbh" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/>
@@ -120,16 +120,71 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <div class="fin" id="fin" aria-hidden="true"></div>
   <div class="txt" id="txt"></div>
   <div class="fintx" id="fintx">
-    <h2 class="ttl" id="finT"><span>Seis ramos.</span><em>Sentimientos infinitos.</em></h2>
+    <h2 class="ttl" id="finT"><span>Siete ramos.</span><em>Sentimientos infinitos.</em></h2>
     <div class="row"><a class="cta" href="arma-tu-ramo/" style="background:var(--ink);color:#fff">Arma tu ramo</a><a class="ghost" href="pedidos/" style="color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.6)">Haz tu pedido</a></div>
   </div>
   <dl class="info" id="info" aria-live="polite"></dl>
-  <p class="cnt" id="cnt" aria-hidden="true">01<small>/ 06</small></p>
+  <p class="cnt" id="cnt" aria-hidden="true">01<small>/ 07</small></p>
   <div class="sld" role="group" aria-label="Escenas"><button id="prv" aria-label="Escena anterior">&#8592;</button><span class="bars" id="dots"></span><button id="nxt" aria-label="Escena siguiente">&#8594;</button></div>
   <p class="scr" aria-hidden="true">Desliza para explorar</p>
   <canvas id="storm" aria-hidden="true"></canvas>
 </section>
 <p class="sample" style="text-align:center;margin:12px 0 0">Entrega el mismo día en Caracas · Pago seguro en línea · Fotos creadas con Higgsfield</p>
+
+<style>
+.spot{position:relative;overflow:hidden;background:linear-gradient(170deg,#f6ecec 0%,#f1e3e2 55%,#f7efe9 100%);isolation:isolate}
+.spot .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.spot .pic{position:relative;aspect-ratio:4/5;display:grid;place-items:center}
+.spot .pic::before{content:'';position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 66%);z-index:-1}
+.spot .bqp{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 40px 46px rgba(70,20,35,.22))}
+.spot .box{position:absolute;right:0;bottom:6%;width:min(36%,230px);height:auto;filter:drop-shadow(0 24px 24px rgba(60,10,25,.28));animation:spotfloat 6s ease-in-out infinite}
+@keyframes spotfloat{50%{transform:translateY(-12px) rotate(-2deg)}}
+.spot .shine{position:absolute;width:26px;height:26px;pointer-events:none;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,0) 60%);animation:twink 2.8s ease-in-out infinite}
+.spot .shine::before,.spot .shine::after{content:'';position:absolute;left:50%;top:50%;width:2px;height:26px;background:linear-gradient(transparent,#fff,transparent);translate:-50% -50%}
+.spot .shine::after{rotate:90deg}
+@keyframes twink{0%,100%{opacity:0;scale:.4}45%{opacity:1;scale:1}}
+.spot .lab{color:#7a1630}
+.spot h2{font-size:clamp(56px,7.4vw,112px);font-weight:400;color:#2e0f19;line-height:.9}
+.spot h2 em{display:block;font-size:.52em;font-style:italic;color:#7a1630;margin-top:.15em}
+.spot .lede{font:300 clamp(22px,2.2vw,30px)/1.3 'Cormorant Garamond',serif;margin:22px 0 0;max-width:30ch}
+.spot ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.spot li{display:flex;gap:12px;align-items:baseline;font-size:15px}
+.spot li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:#c9973f;translate:0 -2px}
+.spot .buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
+.spot .price{font:400 54px/1 'Cormorant Garamond',serif;color:#2e0f19;margin-right:6px}
+.spot .cta{background:#2e0f19;color:#fff;min-height:54px;padding:0 30px}
+.spot .ghost{min-height:54px}
+.spot .when{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.spot .when b{color:#7a1630}
+@media(max-width:860px){.spot .wrap{grid-template-columns:minmax(0,1fr)}.spot .pic{aspect-ratio:auto;height:auto}.spot .bqp{height:auto;width:auto;max-height:min(118vw,560px)}.spot .box{width:30%;bottom:2%}.spot .lab{letter-spacing:.14em}}
+@media (prefers-reduced-motion:reduce){.spot .box,.spot .shine{animation:none}}
+</style>
+<section class="band spot" id="promesa" aria-labelledby="promT">
+  <div class="wrap">
+    <div class="pic reveal">
+      <img class="bqp" src="img/promesa.webp" alt="Ramo Promesa: doce rosas rojas con un estuche de terciopelo y una sortija en el centro" width="680" height="1114" loading="lazy">
+      <img class="box" src="img/estuche.webp" alt="" width="900" height="900" loading="lazy">
+      <i class="shine" style="left:47%;top:21%"></i><i class="shine" style="left:84%;bottom:30%;animation-delay:1.2s"></i>
+    </div>
+    <div>
+      <p class="lab reveal"><i></i>Nuevo · El ramo de la pregunta</p>
+      <h2 class="reveal" id="promT" data-d=".05">Promesa<em>rosas y sortija</em></h2>
+      <p class="lede reveal" data-d=".1">Doce rosas rojas de tallo largo y, en el centro, un estuche de terciopelo con su sortija. Para que la pregunta llegue con flores.</p>
+      <ul class="reveal" data-d=".15">
+        <li>12 rosas rojas de tallo largo, nube y eucalipto</li>
+        <li>Estuche de terciopelo vino con sortija dorada de cristal</li>
+        <li>¿Ya tienes tu anillo? Avísanos y lo colocamos en el estuche</li>
+        <li>Papel marfil, cinta de satén y tarjeta escrita a mano</li>
+      </ul>
+      <div class="buy reveal" data-d=".2">
+        <span class="price" data-price="promesa">$89</span>
+        <button type="button" class="cta" data-add="promesa">Agregar al pedido</button>
+        <a class="ghost" id="promWa" href="https://wa.me/584248831167?text=Hola%20P%C3%A9talo%2C%20quiero%20el%20ramo%20Promesa%20(rosas%20y%20sortija)." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <p class="when reveal" data-d=".25">Entrega el mismo día en Caracas si pides antes de las <b>2:00 p. m.</b> · Pago seguro en línea</p>
+    </div>
+  </div>
+</section>
 
 <style>
 .intro2 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
@@ -166,7 +221,7 @@ footer{background:#eef2f8}
 </style>
 <section class="band" style="padding-top:0">
   <div class="wrap teas">
-    <a class="tcard reveal" href="coleccion/" style="--c:#f3e7e5;--k:#3a1d24"><small>Colección</small><h3>Seis universos florales</h3><p>Todos los ramos, por ocasión y con precio.</p><b>Ver la colección →</b><img src="img/pasion.webp" alt="" loading="lazy" width="900" height="1100"></a>
+    <a class="tcard reveal" href="coleccion/" style="--c:#f3e7e5;--k:#3a1d24"><small>Colección</small><h3>Siete universos florales</h3><p>Todos los ramos, por ocasión y con precio.</p><b>Ver la colección →</b><img src="img/pasion.webp" alt="" loading="lazy" width="900" height="1100"></a>
     <a class="tcard reveal" data-d=".1" href="arma-tu-ramo/" style="--c:#efebf3;--k:#2f2740"><small>Interactivo</small><h3>Arma tu ramo</h3><p>Elige flores, mira cómo vuelan al ramo y átalo con satén.</p><b>Empezar →</b><img src="img/lavanda.webp" alt="" loading="lazy" width="900" height="1100"></a>
     <a class="tcard reveal" data-d=".2" href="pedidos/" style="--c:#f5efe2;--k:#3a2a10"><small>Entrega el mismo día</small><h3>Haz tu pedido</h3><p>Antes de las 2:00 p. m. llega hoy mismo.</p><b>Pedir ahora →</b><img src="img/solsticio.webp" alt="" loading="lazy" width="900" height="1100"></a>
   </div>
@@ -194,6 +249,7 @@ const mobile=()=>innerWidth<=860;
 
 /* ---------- escenas ---------- */
 const S=[
+  {k:'promesa',n:'Promesa',lab:'Rosas y sortija',t:['Una pregunta,','una'],em:'promesa.',ld:'Doce rosas rojas y una sortija en su estuche, listas para el momento del sí.',p:89,bg:'#f1e3e2',ink:'#2e0f19',pet:['#ff5c7f','#c2134a','#f3c37a'],rib:['#8a5a1c','#f6d79a','#c9973f','#fff1cc'],g:'Promesa',tc:'#7a1630',info:[["Inspiración", "Rosas rojas, nube, eucalipto y estuche de terciopelo con sortija"], ["Tallos", "12 + sortija"], ["Ocasión", "Pedida de mano y aniversarios"]],h:['rosa','estuche']},
   {k:'pasion',n:'Pasión',lab:'Rosas eternas',t:['Amor','en plena'],em:'flor.',ld:'Hay sentimientos demasiado bellos para las palabras.',p:64,bg:'#f3e7e5',ink:'#3a1d24',pet:['#ff5c7f','#c2134a','#ffd0dc'],rib:['#6e0a28','#ff9db5','#c2184e','#ffd0dc'],g:'Rosas',tc:'#8e1f3d',info:[["Inspiración", "Rosas de tallo largo, nube y eucalipto"], ["Tallos", "12"], ["Ocasión", "Amor y aniversarios"]],h:['rosa','rosa']},
   {k:'aurora',n:'Aurora',lab:'Sueño de peonías',t:['Suavidad','en cada'],em:'pétalo.',ld:'Un poco de suavidad. Un poco de magia.',p:58,bg:'#f6eef0',ink:'#3a2430',pet:['#f6a9c0','#fbd3df','#e57d9f'],rib:['#d77a99','#fde3ea','#ef9fb8','#fff4f7'],g:'Peonía',tc:'#7a4560',info:[["Inspiración", "Peonías, rosas de jardín y eucalipto"], ["Tallos", "15"], ["Ocasión", "Cumpleaños"]],h:['peonia','rosablanca']},
   {k:'solsticio',n:'Solsticio',lab:'Girasoles de verano',t:['Luz de sol','en cada'],em:'girasol.',ld:'La alegría del verano, en tus manos.',p:45,bg:'#f5efe2',ink:'#3a2a10',pet:['#f39a1e','#ffcf3a','#ffffff'],rib:['#b07812','#ffe58a','#d9a72e','#fff2c4'],g:'Girasol',tc:'#7a5514',info:[["Inspiración", "Girasoles, margaritas y nube"], ["Tallos", "14"], ["Ocasión", "Agradecimiento"]],h:['girasol','girasol']},
@@ -205,8 +261,8 @@ const FIN={bg:'#f7f1ec',ink:'#2b1b24',pet:['#ff5c7f','#f6a9c0','#ffcf3a','#b9a2f
 const N=S.length;
 const stage=$('.stage'),bqs=$('#bqs'),txt=$('#txt');
 bqs.innerHTML=S.map((s,i)=>`<img class="bq" data-i="${i}" src="img/${s.k}.webp" alt="Ramo ${s.n}" width="900" height="1100">`+s.h.map((h,j)=>`<img class="sfl" data-i="${i}" src="img/h-${h}.webp" alt="" width="260" height="260" style="--s:${j?96:128}px;left:${j?86:44}%;top:${j?24:16}%">`).join('')).join('');
-$('#fin').innerHTML=[['solsticio',16,44,-9],['aurora',31,50,-5],['lavanda',50,58,0],['pasion',50,56,0],['marea',69,50,5],['champan',84,46,9]].map(([k,x,h,r],i)=>`<img src="img/${k}.webp" alt="" data-x="${x}" data-h="${h}" data-r="${r}" style="left:${x}%;height:${h}svh;z-index:${i===3?5:i===2?1:3};${i===2?'bottom:12svh':''}">`).join('');
-$('#dots').innerHTML=[...S.map(s=>s.n),'Seis ramos'].map((n,i)=>`<i title="${n}"></i>`).join('');
+$('#fin').innerHTML=[['solsticio',12,42,-10],['aurora',25,48,-6],['pasion',38,52,-3],['promesa',50,60,0],['lavanda',62,52,3],['marea',75,48,6],['champan',88,42,10]].map(([k,x,h,r],i)=>`<img src="img/${k}.webp" alt="" data-x="${x}" data-h="${h}" data-r="${r}" style="left:${x}%;height:${h}svh;z-index:${6-Math.abs(i-3)}">`).join('');
+$('#dots').innerHTML=[...S.map(s=>s.n),'Siete ramos'].map((n,i)=>`<i title="${n}"></i>`).join('');
 function textHTML(s,i){return `<p class="lab"><b>0${i+1}</b><i></i>${s.lab}</p><h${i?2:1} class="ttl">${s.t.map(l=>`<span>${l}</span>`).join('')}<em>${s.em}</em></h${i?2:1}><p class="ld">${s.ld}</p><div class="row"><button type="button" class="cta" data-add="${s.k}">Agregar&nbsp;·&nbsp;<span data-price="${s.k}">$${s.p}</span></button><a class="xp" href="coleccion/">Colección <i></i></a></div>`}
 txt.addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(b){const s=S[b.dataset.want];orderWith(`Ramo ${s.n} ($${s.p}).`)}});
 
@@ -285,8 +341,8 @@ function show(i,dir){
   }
 }
 function assemble(tl,at){
-  const imgs=$$('#fin img'),order=[3,0,1,2,4,5];
-  gsap.set('#finT',{innerHTML:'<span>Seis ramos.</span><em>Sentimientos infinitos.</em>'});$('#finT').classList.remove('b2');
+  const imgs=$$('#fin img'),order=[3,2,4,1,5,0,6];
+  gsap.set('#finT',{innerHTML:'<span>Siete ramos.</span><em>Sentimientos infinitos.</em>'});$('#finT').classList.remove('b2');
   tl.fromTo('#fintx',{opacity:0,y:40},{opacity:1,y:0,duration:1,ease:'expo.out'},at)
     .fromTo('#finT span,#finT em',{y:50,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1,stagger:.1,ease:'expo.out'},at);
   order.forEach((k,j)=>{const im=imgs[k],x=+im.dataset.x,from=x<50?-1:x>50?1:0;
@@ -297,6 +353,9 @@ function assemble(tl,at){
 
 /* ---------- flores flotando por escena (parallax del mouse) ---------- */
 addEventListener('pointermove',e=>{if(reduce||!motion)return;const mx=e.clientX/W-.5,my=e.clientY/H-.5;gsap.to('.bqs',{x:-mx*24,y:-my*16,duration:1.2,ease:'power2.out',overwrite:'auto'});gsap.to('#ghost',{x:mx*40,duration:1.4,ease:'power2.out',overwrite:'auto'})},{passive:true});
+
+/* ---------- WhatsApp del destacado con el número que publica Qiu Store ---------- */
+document.addEventListener('petalo:tienda',()=>{const u=window.Petalo&&Petalo.whatsapp('Hola Pétalo, quiero el ramo Promesa (rosas y sortija).');if(u)$('#promWa').href=u});
 
 /* ---------- pedido: lleva el ramo elegido a la página de pedidos ---------- */
 function orderWith(t){location.href='pedidos/?msg='+encodeURIComponent(t)}

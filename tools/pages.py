@@ -78,11 +78,16 @@ COL_CSS='''.phead{background:linear-gradient(160deg,#fdf6f8,#f8e6ec 55%,#e6eef7)
 .card .cta{background:var(--k);color:var(--c)}
 .card .ghost{background:rgba(255,255,255,.6);color:var(--k);box-shadow:inset 0 0 0 1px rgba(43,27,36,.15)}
 .card.hide{display:none}
+.card:first-child{grid-column:1/-1;min-height:660px}
+.card:first-child .in{max-width:44%}
+.card:first-child img.b{right:6%;height:92%}
+.card:first-child .bot{max-width:52%}
 .more{text-align:center}
 .more h2 em{font-style:italic;color:var(--rose)}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:560px}.card .in{max-width:58%}.card img.b{height:66%}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:560px}.card .in,.card:first-child .in{max-width:58%}.card img.b,.card:first-child img.b{height:66%;right:-3%}.card:first-child .bot{max-width:none}}
 @media(max-width:520px){.card .in{max-width:100%}.card img.b{height:48%;right:-8%}.card{min-height:640px}.card p{display:none}}'''
-B=[('pasion','Pasión','Rosas eternas','Amor en plena','flor.','Una docena de rosas rojas de tallo largo, en papel marfil y cinta vino.',64,'#f3e7e5','#3a1d24',['amor','aniversario'],['rosa','rosa']),
+B=[('promesa','Promesa','Rosas y sortija','Una pregunta,','una promesa.','Doce rosas rojas y, en el centro, un estuche de terciopelo con su sortija. ¿Tienes tu anillo? Lo colocamos.',89,'#f1e3e2','#2e0f19',['amor','aniversario'],['estuche','rosa']),
+   ('pasion','Pasión','Rosas eternas','Amor en plena','flor.','Una docena de rosas rojas de tallo largo, en papel marfil y cinta vino.',64,'#f3e7e5','#3a1d24',['amor','aniversario'],['rosa','rosa']),
    ('aurora','Aurora','Peonías','Suavidad en cada','pétalo.','Peonías rosadas, rosas de jardín y eucalipto, en papel marfil.',58,'#f6eef0','#3a2430',['cumpleanos','amor','celebracion'],['peonia','rosablanca']),
    ('solsticio','Solsticio','Girasoles','Luz de sol en cada','girasol.','Girasoles, margaritas y nube, envueltos en papel kraft con cinta dorada.',45,'#f5efe2','#3a2a10',['cumpleanos','agradecimiento','celebracion'],['girasol','girasol']),
    ('lavanda','Lavanda','Lavanda','Belleza en la','calma.','Lisianthus lila, anémonas blancas y espigas de lavanda.',52,'#efebf3','#2f2740',['agradecimiento','condolencias'],['lisianthus','anemona']),
@@ -101,7 +106,7 @@ for i,(k,n,lab,t,em,d,p,c,ink,tags,hs) in enumerate(B):
 '''
 COL_BODY=f'''<section class="phead"><div class="wrap">
   <p class="lab"><i></i>La colección</p>
-  <h1 class="reveal">Seis ramos.<em>Seis universos.</em></h1>
+  <h1 class="reveal">Siete ramos.<em>Siete universos.</em></h1>
   <p class="reveal" data-d=".1">Cada ramo tiene su color, su historia y su precio. Filtra por ocasión y pídelo para hoy.</p>
   <div class="filters reveal" data-d=".2" role="group" aria-label="Filtrar por ocasión">
     <button aria-pressed="true" data-f="">Todas</button>{''.join(f'<button aria-pressed="false" data-f="{k}">{v}</button>' for k,v in TAG.items())}
@@ -118,7 +123,7 @@ fs.forEach(b=>b.addEventListener('click',()=>{fs.forEach(x=>x.setAttribute('aria
   if(window.ScrollTrigger)ScrollTrigger.refresh()}));
 if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cs.forEach(c=>{gsap.fromTo(c.querySelector('img.b'),{yPercent:30,rotation:-10,scale:.8},{yPercent:0,rotation:0,scale:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 85%'}});
   gsap.fromTo(c.querySelectorAll('img.h'),{scale:0,rotation:-120},{scale:1,rotation:0,duration:1.2,ease:'back.out(1.7)',stagger:.12,delay:.3,scrollTrigger:{trigger:c,start:'top 85%'}})})}'''
-page('coleccion','coleccion','Colección','Los seis ramos de Pétalo por ocasión: rosas, peonías, girasoles, lavanda, hortensias y champán, con precio y entrega el mismo día.','#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff','#7a4560',COL_CSS,COL_BODY,COL_JS)
+page('coleccion','coleccion','Colección','Los ramos de Pétalo por ocasión: Promesa (rosas y sortija), rosas, peonías, girasoles, lavanda, hortensias y champán, con precio y entrega el mismo día.','#f6a9c0,#ff5c7f,#ffcf3a,#b9a2ff','#7a4560',COL_CSS,COL_BODY,COL_JS)
 
 # ---------------- Arma tu ramo ----------------
 ARMA_CSS='''.phead{background:linear-gradient(160deg,#f3eefb,#ece5f7 55%,#fbf4f6);padding-bottom:20px}
@@ -365,7 +370,7 @@ PED_BODY=f'''<section class="phead"><div class="wrap">
   <p class="reveal" data-d=".25">¿No encuentras el correo? <a id="trackWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> con tu número de pedido.</p>
 </div></section>'''
 PED_JS='''const $=s=>document.querySelector(s);
-const q=new URLSearchParams(location.search),R={'Pasión':'pasion','Aurora':'aurora','Solsticio':'solsticio','Lavanda':'lavanda','Marea':'marea','Champán':'champan'};
+const q=new URLSearchParams(location.search),R={'Promesa':'promesa','Pasión':'pasion','Aurora':'aurora','Solsticio':'solsticio','Lavanda':'lavanda','Marea':'marea','Champán':'champan'};
 const ramo=q.get('ramo'),msg=q.get('msg');
 const wa=t=>window.Petalo&&Petalo.whatsapp(t)||'https://wa.me/584248831167?text='+encodeURIComponent(t);
 function links(){$('#pWa').href=wa('Hola Pétalo, quiero hacer un pedido.');$('#trackWa').href=wa('Hola Pétalo, quiero saber de mi pedido PT-');

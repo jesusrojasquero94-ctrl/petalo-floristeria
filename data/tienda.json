@@ -1,6 +1,37 @@
 {
  "productos": [
   {
+   "id": "promesa",
+   "nombre": "Promesa",
+   "categoria": "premium",
+   "categoria_nombre": "Colección premium",
+   "resumen": "Doce rosas rojas con un estuche de terciopelo y su sortija.",
+   "descripcion": "Doce rosas rojas con un estuche de terciopelo y su sortija.",
+   "precio": 89,
+   "precio_antes": null,
+   "moneda": "USD",
+   "fotos": [
+    "https://flores.qiuagency.com/img/promesa.webp"
+   ],
+   "etiqueta": "Nuevo",
+   "guia_tallas": "",
+   "destacado": true,
+   "por_encargo": true,
+   "dias_encargo": 0,
+   "agotado": false,
+   "variantes": [
+    {
+     "sku": "PT-PROMESA",
+     "talla": "",
+     "color": "",
+     "precio": 89,
+     "disponible": true,
+     "max": 20,
+     "pocas": false
+    }
+   ]
+  },
+  {
    "id": "pasion",
    "nombre": "Pasión",
    "categoria": "ramo",
@@ -15,7 +46,7 @@
    ],
    "etiqueta": "Más pedido",
    "guia_tallas": "",
-   "destacado": true,
+   "destacado": false,
    "por_encargo": true,
    "dias_encargo": 0,
    "agotado": false,
