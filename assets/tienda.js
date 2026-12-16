@@ -313,7 +313,7 @@
   function hideToast() { toastEl.classList.remove('on'); }
 
   function open() {
-    lastFocus = document.activeElement; render();
+    lastFocus = document.activeElement; hideToast(); render();
     drawer.classList.add('on'); overlay.classList.add('on'); drawer.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden'; paintCount();
     setTimeout(function () { var x = drawer.querySelector('.pt-x'); if (x) x.focus(); }, 60);
